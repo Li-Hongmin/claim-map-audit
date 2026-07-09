@@ -91,8 +91,8 @@ belong in separate review or archive packages.
 
 ## Citation
 
-Formal citation metadata will be added after the manuscript or software archive
-has a citable public record.
+Formal DOI-bearing citation metadata will be added after the manuscript or
+software archive has a citable DOI or equivalent archival record.
 
 ## License
 

@@ -1,8 +1,9 @@
 # Release Boundary
 
-This directory is intended to become a standalone public software repository.
-It is not the full research workspace and not the full paper-reproduction
-archive.
+This directory is the local source for the standalone public software
+repository `https://github.com/Li-Hongmin/claim-map-audit`, released as
+`v0.1.0`. It is not the full research workspace and not the full
+paper-reproduction archive.
 
 ## Included
 
@@ -24,14 +25,14 @@ archive.
 - Local absolute paths, private submission links, manuscript tracking keys and
   other operator-only material.
 
-## Release Blockers
+## Remaining Submission-Facing Decisions
 
-The local public package is implemented and can be published as a standalone
-software repository. Remaining submission-facing release decisions are:
+The public software package has been released. Remaining submission-facing
+release decisions are:
 
-- public GitHub destination,
-- whether to release before full manuscript submission or keep the repository
-  private for reviewer access first.
+- reviewer-accessible full evidence archive route;
+- DOI or reserved archive route;
+- derived-data rights for the full manuscript evidence package.
 
 The standalone software package uses the MIT License. The full manuscript
 evidence archive still needs its own code, generated-data and derived-data

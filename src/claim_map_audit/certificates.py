@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 import json
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any, Mapping
+
+from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema.exceptions import ValidationError
 
 from .schema import load_schema
 
@@ -30,53 +34,46 @@ def write_certificate(certificate: Mapping[str, Any], path: Path | str) -> None:
     )
 
 
-def _require_keys(data: Mapping[str, Any], keys: Iterable[str], context: str) -> list[str]:
-    return [f"{context}: missing required key '{key}'" for key in keys if key not in data]
+def _error_path(error: ValidationError) -> str:
+    if not error.path:
+        return "certificate"
+    return "certificate." + ".".join(str(part) for part in error.path)
 
 
-def _score_errors(scores: Any, required_scores: list[str]) -> list[str]:
-    if not isinstance(scores, dict):
-        return ["scores: must be an object"]
+def _format_schema_error(error: ValidationError) -> str:
+    return f"{_error_path(error)}: {error.message}"
 
-    errors = _require_keys(scores, required_scores, "scores")
-    for name, block in scores.items():
-        if not isinstance(block, dict):
-            errors.append(f"scores.{name}: score block must be an object")
-            continue
-        errors.extend(_require_keys(block, ("value", "metric", "interpretation"), f"scores.{name}"))
-    return errors
+
+def _validate_created_utc(value: Any) -> str | None:
+    if not isinstance(value, str):
+        return None
+    if "T" not in value:
+        return f"certificate.created_utc: {value!r} is not a 'date-time'"
+    normalized = value[:-1] + "+00:00" if value.endswith("Z") else value
+    try:
+        parsed = datetime.fromisoformat(normalized)
+    except ValueError:
+        return f"certificate.created_utc: {value!r} is not a 'date-time'"
+    if parsed.tzinfo is None:
+        return f"certificate.created_utc: {value!r} is not a 'date-time'"
+    return None
 
 
 def validate_certificate(certificate: Mapping[str, Any]) -> list[str]:
     schema = load_schema()
-    errors: list[str] = []
 
     if not isinstance(certificate, Mapping):
         return ["certificate: must be an object"]
 
-    errors.extend(_require_keys(certificate, schema.get("required", []), "certificate"))
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = [_format_schema_error(error) for error in sorted(validator.iter_errors(certificate), key=str)]
 
-    expected_version = schema["properties"]["schema_version"]["const"]
-    if certificate.get("schema_version") != expected_version:
-        errors.append(f"unsupported schema_version '{certificate.get('schema_version')}'")
-
-    allowed_claims = set(schema["properties"]["claim_family"]["enum"])
-    if certificate.get("claim_family") not in allowed_claims:
-        errors.append(f"invalid claim_family '{certificate.get('claim_family')}'")
-
-    decision = certificate.get("decision", {})
-    if not isinstance(decision, dict):
-        errors.append("decision: must be an object")
-    else:
-        allowed_statuses = set(schema["properties"]["decision"]["properties"]["status"]["enum"])
-        if decision.get("status") not in allowed_statuses:
-            errors.append(f"invalid decision status '{decision.get('status')}'")
-        errors.extend(_require_keys(decision, schema["properties"]["decision"]["required"], "decision"))
-
-    errors.extend(_score_errors(certificate.get("scores", {}), schema["properties"]["scores"]["required"]))
+    created_utc_error = _validate_created_utc(certificate.get("created_utc"))
+    if created_utc_error:
+        errors.append(created_utc_error)
 
     limitations = certificate.get("limitations")
-    if not isinstance(limitations, list) or not limitations:
+    if isinstance(limitations, list) and not limitations:
         errors.append("limitations: must be a non-empty list")
 
     return errors

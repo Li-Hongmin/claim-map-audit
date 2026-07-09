@@ -1,0 +1,11 @@
+{
+  "claim_family": "cluster",
+  "claim_statement": "The two map islands represent two source-supported biological clusters.",
+  "dataset": "synthetic null-cluster example",
+  "label_definition": "alternating labels independent of source-space neighborhoods",
+  "label_name": "synthetic_label",
+  "map_generator": "deterministic label-separated display",
+  "map_space": "constructed two-island map",
+  "source_space": "two-dimensional synthetic source coordinates",
+  "visual_cue": "two separated map islands colored by label"
+}

@@ -5,7 +5,9 @@ description = "Claim-level audit certificates for two-dimensional biological map
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-dependencies = []
+dependencies = [
+    "jsonschema>=4.0.0",
+]
 
 [project.scripts]
 claim-map-audit = "claim_map_audit.cli:main"

@@ -34,7 +34,8 @@ def test_cli_validate_rejects_malformed_certificate(tmp_path):
     result = run_cli("validate", str(malformed))
 
     assert result.returncode == 2
-    assert "missing required key 'schema_version'" in result.stderr
+    assert "schema_version" in result.stderr
+    assert "required property" in result.stderr
 
 
 def test_cli_summarize_reports_decision_counts(tmp_path):
