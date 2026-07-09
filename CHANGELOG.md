@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-07-09
 
 - Add certificate schema validation.
 - Add decision summaries across certificate JSON files.
