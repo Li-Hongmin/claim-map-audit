@@ -78,7 +78,7 @@ The public certificate schema is stored in
 
 ## Scope
 
-This package is intentionally narrow. Version `0.1.0` supports only
+This package is intentionally narrow. Version `0.1.1` supports only
 label-structured cluster or separation claims through a same-label k-nearest
 neighbor witness in source and map space. It does not run UMAP, t-SNE, PaCMAP,
 PHATE, scVelo, AnnData workflows, spatial-omics pipelines or graphical review
