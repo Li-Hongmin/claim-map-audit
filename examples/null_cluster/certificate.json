@@ -1,0 +1,111 @@
+{
+  "certificate_id": "claim-map-audit-cluster-13-24",
+  "claim_family": "cluster",
+  "claim_statement": "The two map islands represent two source-supported biological clusters.",
+  "created_utc": "2026-07-09T11:56:55Z",
+  "data": {
+    "labels": {
+      "definition": "alternating labels independent of source-space neighborhoods",
+      "name": "synthetic_label"
+    },
+    "n_features": 2,
+    "n_observations": 24,
+    "source": "provided source.csv"
+  },
+  "decision": {
+    "rationale": "The map shows stronger label structure than the source representation supports.",
+    "status": "unsupported"
+  },
+  "limitations": [
+    "This public implementation covers label-structured cluster or separation claims only.",
+    "It does not run UMAP, t-SNE, PaCMAP, PHATE, scVelo or AnnData workflows."
+  ],
+  "normalized_fields": {
+    "claim_decision_status": "unsupported",
+    "claim_family": "cluster",
+    "claim_text": "The two map islands represent two source-supported biological clusters.",
+    "dataset": "synthetic null-cluster example",
+    "decision_reason": "The map shows stronger label structure than the source representation supports.",
+    "label_null_p": 0.01,
+    "label_null_q": null,
+    "local_recall_loss": 0.0,
+    "map_decoded_witness_set": "map same-label 5-nearest-neighbor purity",
+    "map_representation": "constructed two-island map",
+    "map_support": 1.0,
+    "reference_representation": "two-dimensional synthetic source coordinates",
+    "scope_note": "lightweight label-neighborhood audit; not a full embedding benchmark",
+    "source_support": 0.425,
+    "source_witness_set": "source same-label 5-nearest-neighbor purity",
+    "unsupported_screen_flag": true,
+    "visual_claim_triggered": true
+  },
+  "project": "claim-map-audit public example",
+  "representations": {
+    "map_space": {
+      "distance": "Euclidean",
+      "generator": "deterministic label-separated display",
+      "name": "constructed two-island map"
+    },
+    "source_space": {
+      "distance": "Euclidean",
+      "name": "two-dimensional synthetic source coordinates"
+    }
+  },
+  "reproducibility": {
+    "base_seed": 13,
+    "deterministic_variables": {
+      "k": 5
+    },
+    "random_variables": {
+      "n_permutations": 99
+    },
+    "rng_policy": {
+      "permutation_test": "Python random.Random with fixed seed"
+    },
+    "seed_manifest": "embedded in certificate"
+  },
+  "schema_version": "0.1.0",
+  "scores": {
+    "intrinsic_ceiling": {
+      "interpretation": "the lightweight public example does not estimate a two-dimensional ceiling",
+      "metric": "not evaluated",
+      "value": null
+    },
+    "map_support": {
+      "interpretation": "higher values indicate map-space visual support",
+      "metric": "map same-label kNN purity",
+      "value": 1.0
+    },
+    "null_calibration": {
+      "interpretation": "small values indicate label structure exceeds random-label nulls",
+      "metric": "label-permutation p-value",
+      "value": 0.01
+    },
+    "precision": {
+      "interpretation": "used as a lightweight precision proxy",
+      "metric": "map same-label kNN purity",
+      "value": 1.0
+    },
+    "recall": {
+      "interpretation": "used as a lightweight source-recall proxy",
+      "metric": "source same-label kNN purity",
+      "value": 0.425
+    },
+    "source_support": {
+      "interpretation": "higher values indicate source-space support",
+      "metric": "source same-label kNN purity",
+      "value": 0.425
+    },
+    "stability": {
+      "interpretation": "the lightweight public example does not run embedding stability checks",
+      "metric": "not evaluated",
+      "value": null
+    }
+  },
+  "visual_cue": "two separated map islands colored by label",
+  "witnesses": {
+    "map_witness": "same-label 5-nearest-neighbor purity in map space",
+    "source_witness": "same-label 5-nearest-neighbor purity in source space",
+    "support_rule": "supported only when source and map neighborhoods both support the label claim"
+  }
+}

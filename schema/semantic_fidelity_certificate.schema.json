@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/semantic-fidelity-certificate.schema.json",
+  "title": "Semantic Fidelity Certificate",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "certificate_id",
+    "created_utc",
+    "project",
+    "claim_family",
+    "claim_statement",
+    "data",
+    "representations",
+    "witnesses",
+    "scores",
+    "decision",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "certificate_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "created_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "project": {
+      "type": "string"
+    },
+    "claim_family": {
+      "type": "string",
+      "enum": [
+        "local_proximity",
+        "cluster",
+        "gap_separation",
+        "trajectory_continuity"
+      ]
+    },
+    "claim_statement": {
+      "type": "string"
+    },
+    "visual_cue": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "source",
+        "n_observations",
+        "n_features",
+        "labels"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "n_observations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n_features": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "labels": {
+          "type": "object",
+          "required": [
+            "name",
+            "definition"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "definition": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "representations": {
+      "type": "object",
+      "required": [
+        "source_space",
+        "map_space"
+      ],
+      "properties": {
+        "source_space": {
+          "type": "object",
+          "required": [
+            "name",
+            "distance"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "distance": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "map_space": {
+          "type": "object",
+          "required": [
+            "name",
+            "generator",
+            "distance"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "generator": {
+              "type": "string"
+            },
+            "distance": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "reproducibility": {
+      "type": "object",
+      "required": [
+        "seed_manifest",
+        "base_seed",
+        "rng_policy",
+        "random_variables"
+      ],
+      "properties": {
+        "seed_manifest": {
+          "type": "string"
+        },
+        "base_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "derived_seeds": {
+          "type": "object"
+        },
+        "rng_policy": {
+          "type": "object"
+        },
+        "random_variables": {
+          "type": "object"
+        },
+        "deterministic_variables": {
+          "type": "object"
+        },
+        "generator_command": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "witnesses": {
+      "type": "object",
+      "required": [
+        "source_witness",
+        "map_witness",
+        "support_rule"
+      ],
+      "properties": {
+        "source_witness": {
+          "type": "string"
+        },
+        "map_witness": {
+          "type": "string"
+        },
+        "support_rule": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "source_support",
+        "map_support",
+        "precision",
+        "recall",
+        "null_calibration",
+        "stability",
+        "intrinsic_ceiling"
+      ],
+      "properties": {
+        "source_support": {
+          "$ref": "#/$defs/scoreBlock"
+        },
+        "map_support": {
+          "$ref": "#/$defs/scoreBlock"
+        },
+        "precision": {
+          "$ref": "#/$defs/scoreBlock"
+        },
+        "recall": {
+          "$ref": "#/$defs/scoreBlock"
+        },
+        "null_calibration": {
+          "$ref": "#/$defs/scoreBlock"
+        },
+        "stability": {
+          "$ref": "#/$defs/scoreBlock"
+        },
+        "intrinsic_ceiling": {
+          "$ref": "#/$defs/scoreBlock"
+        }
+      },
+      "additionalProperties": true
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "status",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "unsupported",
+            "qualified",
+            "uncertain",
+            "not_triggered"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "normalized_fields": {
+      "type": "object",
+      "description": "Optional flattened, machine-readable certificate fields for table export and downstream audit tooling.",
+      "properties": {
+        "dataset": {
+          "type": "string"
+        },
+        "claim_family": {
+          "type": "string"
+        },
+        "claim_text": {
+          "type": "string"
+        },
+        "reference_representation": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "map_representation": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "source_witness_set": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "map_decoded_witness_set": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "source_support": {
+          "type": [
+            "number",
+            "object",
+            "null"
+          ]
+        },
+        "map_support": {
+          "type": [
+            "number",
+            "object",
+            "null"
+          ]
+        },
+        "local_recall_loss": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "label_null_p": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "label_null_q": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "visual_claim_triggered": {
+          "type": "boolean"
+        },
+        "unsupported_screen_flag": {
+          "type": [
+            "boolean",
+            "string"
+          ]
+        },
+        "claim_decision_status": {
+          "type": "string"
+        },
+        "decision_reason": {
+          "type": "string"
+        },
+        "scope_note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "scoreBlock": {
+      "type": "object",
+      "required": [
+        "value",
+        "metric",
+        "interpretation"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "metric": {
+          "type": "string"
+        },
+        "interpretation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
