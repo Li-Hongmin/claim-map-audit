@@ -1,9 +1,9 @@
 # Release Boundary
 
 This directory is the local source for the standalone public software
-repository `https://github.com/Li-Hongmin/claim-map-audit`, released as
-`v0.1.1`. It is not the full research workspace and not the full
-paper-reproduction archive.
+repository `https://github.com/Li-Hongmin/claim-map-audit`. The manuscript-facing
+source and exact public software release are versioned as `v0.2.0`. This is not
+the full research workspace and not the full paper-reproduction archive.
 
 ## Included
 
@@ -27,8 +27,7 @@ paper-reproduction archive.
 
 ## Remaining Submission-Facing Decisions
 
-The public software package has been released. Remaining submission-facing
-release decisions are:
+Remaining submission-facing release decisions are:
 
 - reviewer-accessible full evidence archive route;
 - DOI or reserved archive route;

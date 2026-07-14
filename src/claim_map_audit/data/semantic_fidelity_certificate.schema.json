@@ -20,7 +20,7 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "certificate_id": {
       "type": "string",
@@ -47,6 +47,41 @@
     },
     "visual_cue": {
       "type": "string"
+    },
+    "specification": {
+      "type": "object",
+      "description": "Content-addressed declaration of the representations, witnesses and decision rule used by the certificate.",
+      "required": [
+        "specification_id",
+        "predeclared",
+        "rule",
+        "input_hashes"
+      ],
+      "properties": {
+        "specification_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "predeclared": {
+          "type": "boolean"
+        },
+        "rule": {
+          "type": "object"
+        },
+        "input_hashes": {
+          "type": "object",
+          "required": [
+            "source_sha256",
+            "map_sha256",
+            "labels_sha256"
+          ],
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "additionalProperties": false
     },
     "data": {
       "type": "object",
@@ -342,6 +377,117 @@
       "type": "array",
       "items": {
         "type": "string"
+      }
+    },
+    "calibration": {
+      "type": "array",
+      "description": "Generic witness-level null or stability calibration records; legacy label_null_p and label_null_q fields remain available in normalized_fields.",
+      "items": {
+        "type": "object",
+        "required": [
+          "witness",
+          "method",
+          "n_resamples",
+          "source_p",
+          "map_p",
+          "null_mean",
+          "null_interval_95"
+        ],
+        "properties": {
+          "witness": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "n_resamples": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_observed": {
+            "type": "number"
+          },
+          "map_observed": {
+            "type": "number"
+          },
+          "source_p": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "map_p": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "null_mean": {
+            "type": [
+              "number",
+              "object"
+            ]
+          },
+          "null_interval_95": {
+            "type": [
+              "array",
+              "object"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "source_null_mean": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "map_null_mean": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "source_null_interval_95": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "map_null_interval_95": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "interpretation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
       }
     }
   },

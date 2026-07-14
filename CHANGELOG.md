@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.2.0 - 2026-07-14
+
+- Upgrade the public certificate contract to schema version `0.2.0`.
+- Add `audit-label-knn` for arbitrary numeric source/map CSV files, labels and
+  claim metadata.
+- Require exactly two map-coordinate columns and validate malformed or
+  mismatched external inputs with actionable CLI errors.
+- Cache map-neighborhood indices during permutation tests, reducing the
+  1,000-permutation Wine smoke test to a subsecond run.
+- Generalize package-facing wording from biological maps to scientific maps.
+- Add optional generic witness-level calibration records with source and map empirical values, null summaries and intervals.
+- Retain legacy normalized `label_null_p` and `label_null_q` fields for benchmark compatibility.
+- Add calibration validation tests and update all bundled examples and summaries.
+- Exclude local virtual environments and build outputs from source
+  distributions.
+- Replace raw purity cutoffs with a versioned matched-permutation decision
+  rule covering source support, map support and their enrichment gap.
+- Define recall as exact source-to-map kNN overlap and local recall loss as
+  `1 - recall`; leave claim-level precision unevaluated.
+- Add content-addressed specification and input hashes, explicit predeclaration
+  and multiplicity scope, finite-input checks and semantic-consistency tests.
+
 ## 0.1.1 - 2026-07-09
 
 - Add explicit `created_utc` date-time validation for certificate JSON files.

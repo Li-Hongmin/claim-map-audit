@@ -1,7 +1,7 @@
 # claim-map-audit
 
 `claim-map-audit` is a small public software surface for claim-level audit
-certificates for two-dimensional biological maps.
+certificates for two-dimensional scientific maps.
 
 It lets readers validate certificate JSON files, summarize certificate
 decisions and run seconds-scale synthetic examples that generate reproducible
@@ -44,6 +44,32 @@ uv run claim-map-audit summarize out/null-cluster/certificate.json
 The example directory also contains `map.svg`, a simple code-generated preview
 of the example map coordinates.
 
+Audit externally supplied source features, two-dimensional coordinates and
+labels:
+
+```bash
+uv run claim-map-audit audit-label-knn \
+  --source source.csv --source-header \
+  --map map.csv --map-header \
+  --labels labels.csv --labels-header --labels-column label \
+  --claim claim.json \
+  --output certificate.json \
+  --k 15 --permutations 199 --seed 0
+```
+
+`source.csv` and `map.csv` must contain numeric rows in the same observation
+order; the map must have two columns. `labels.csv` may be a one-column file
+without a header or a headed file selected with `--labels-column`. The claim
+JSON must contain `claim_family` (`cluster` or `gap_separation`) and a non-empty
+`claim_statement`; optional fields such as `project`, `dataset`, `source_space`
+and `map_generator` are copied into the certificate.
+
+The engine fixes source and map neighborhoods, applies the same shuffled labels
+to both spaces, and reports source, map and map-minus-source empirical
+permutation results. A standalone certificate uses single-claim p-values; it
+does not silently report Benjamini--Hochberg q-values for a family that was
+never supplied.
+
 ## Python API
 
 ```python
@@ -74,16 +100,26 @@ The public certificate schema is stored in
   slots.
 - `decision`: one of `supported`, `unsupported`, `qualified`, `uncertain` or
   `not_triggered`.
+- `specification`: a content-addressed record of the selected reference,
+  witness, k and decision rule, plus hashes of the supplied arrays.
 - `limitations`: scope notes that prevent over-reading the certificate.
 
 ## Scope
 
-This package is intentionally narrow. Version `0.1.1` supports only
+This package is intentionally narrow. Version `0.2.0` supports arbitrary
+CSV inputs but only
 label-structured cluster or separation claims through a same-label k-nearest
 neighbor witness in source and map space. It does not run UMAP, t-SNE, PaCMAP,
 PHATE, scVelo, AnnData workflows, spatial-omics pipelines or graphical review
 interfaces. The bundled SVG previews are static example artifacts generated
 from the provided coordinates, not manuscript figures.
+
+For this label-neighborhood implementation, `recall` is exact source-to-map
+kNN overlap and `local_recall_loss` is exactly `1 - recall`. Claim-level
+precision is left unevaluated rather than being replaced by label purity. The
+`predeclared` flag records whether the caller declares that the specification
+was fixed before inspecting the map; the hash alone records choices but cannot
+prove when they were made.
 
 The package is the reusable method surface. Full paper reproduction artifacts,
 large biological data, internal review material and journal submission records

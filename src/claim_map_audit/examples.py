@@ -29,6 +29,8 @@ def build_example_inputs(name: str) -> tuple[list[list[float]], list[list[float]
             for index, label in enumerate(labels)
         ]
         claim = {
+            "created_utc": "2026-07-14T00:00:00Z",
+            "predeclared": True,
             "dataset": "synthetic null-cluster example",
             "claim_family": "cluster",
             "claim_statement": "The two map islands represent two source-supported biological clusters.",
@@ -54,6 +56,8 @@ def build_example_inputs(name: str) -> tuple[list[list[float]], list[list[float]
             map_coordinates.append([2.0 + _jitter(index), 0.2 + _jitter(index // 2)])
             labels.append("B")
         claim = {
+            "created_utc": "2026-07-14T00:00:00Z",
+            "predeclared": True,
             "dataset": "synthetic supported-cluster example",
             "claim_family": "cluster",
             "claim_statement": "The two map islands represent two source-supported label clusters.",
