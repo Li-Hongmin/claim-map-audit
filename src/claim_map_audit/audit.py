@@ -12,6 +12,7 @@ from typing import Any
 
 
 SUPPORTED_CLAIM_FAMILIES = {"cluster", "gap_separation"}
+SUPPORTED_SOURCE_DISTANCES = {"euclidean", "jaccard"}
 
 # This rule is deliberately narrow and versioned.  It is a standalone
 # single-certificate rule, not the broader multi-witness rule used by every
@@ -84,9 +85,36 @@ def _squared_distance(a: Sequence[float], b: Sequence[float]) -> float:
     return sum((left - right) ** 2 for left, right in zip(a, b))
 
 
-def _knn_indices(matrix: Sequence[Sequence[float]], index: int, k: int) -> list[int]:
+def _jaccard_distance(a: Sequence[float], b: Sequence[float]) -> float:
+    intersection = 0
+    union = 0
+    for left, right in zip(a, b):
+        if left not in (0.0, 1.0) or right not in (0.0, 1.0):
+            raise ValueError("jaccard source distance requires binary 0/1 features")
+        left_on = left == 1.0
+        right_on = right == 1.0
+        intersection += int(left_on and right_on)
+        union += int(left_on or right_on)
+    return 0.0 if union == 0 else 1.0 - intersection / union
+
+
+def _distance(a: Sequence[float], b: Sequence[float], metric: str) -> float:
+    if metric == "euclidean":
+        return _squared_distance(a, b)
+    if metric == "jaccard":
+        return _jaccard_distance(a, b)
+    raise ValueError(f"unsupported source distance '{metric}'")
+
+
+def _knn_indices(
+    matrix: Sequence[Sequence[float]],
+    index: int,
+    k: int,
+    *,
+    metric: str = "euclidean",
+) -> list[int]:
     distances = [
-        (_squared_distance(matrix[index], point), point_index)
+        (_distance(matrix[index], point, metric), point_index)
         for point_index, point in enumerate(matrix)
         if point_index != index
     ]
@@ -94,8 +122,13 @@ def _knn_indices(matrix: Sequence[Sequence[float]], index: int, k: int) -> list[
     return [point_index for _, point_index in distances[:k]]
 
 
-def _knn_index_matrix(matrix: Sequence[Sequence[float]], k: int) -> list[list[int]]:
-    return [_knn_indices(matrix, index, k) for index in range(len(matrix))]
+def _knn_index_matrix(
+    matrix: Sequence[Sequence[float]],
+    k: int,
+    *,
+    metric: str = "euclidean",
+) -> list[list[int]]:
+    return [_knn_indices(matrix, index, k, metric=metric) for index in range(len(matrix))]
 
 
 def _same_label_knn_purity_from_indices(
@@ -255,6 +288,7 @@ def certify_label_knn(
     k: int = 15,
     n_permutations: int = 199,
     random_seed: int = 0,
+    source_distance: str = "euclidean",
 ) -> dict[str, Any]:
     if n_permutations < 1:
         raise ValueError("n_permutations must be at least 1")
@@ -262,7 +296,10 @@ def certify_label_knn(
         source, map_coordinates, labels, claim, k
     )
 
-    source_neighbors = _knn_index_matrix(source_matrix, k)
+    if source_distance not in SUPPORTED_SOURCE_DISTANCES:
+        choices = ", ".join(sorted(SUPPORTED_SOURCE_DISTANCES))
+        raise ValueError(f"source_distance must be one of: {choices}")
+    source_neighbors = _knn_index_matrix(source_matrix, k, metric=source_distance)
     map_neighbors = _knn_index_matrix(map_matrix, k)
     source_support = _same_label_knn_purity_from_indices(source_neighbors, label_values)
     map_support = _same_label_knn_purity_from_indices(map_neighbors, label_values)
@@ -292,8 +329,9 @@ def certify_label_knn(
         "claim_family": claim_family,
         "k": k,
         "source_representation": str(claim.get("source_space", "source feature space")),
+        "source_distance": source_distance,
         "map_representation": str(claim.get("map_space", "two-dimensional map")),
-        "source_witness": f"same-label {k}-nearest-neighbor purity in source space",
+        "source_witness": f"same-label {k}-nearest-neighbor purity in source space ({source_distance} distance)",
         "map_witness": f"same-label {k}-nearest-neighbor purity in map space",
     }
     specification_id = f"sha256:{_canonical_hash(specification)}"
@@ -340,7 +378,7 @@ def certify_label_knn(
         "representations": {
             "source_space": {
                 "name": str(claim.get("source_space", "source feature space")),
-                "distance": "Euclidean",
+                "distance": "Jaccard/Tanimoto" if source_distance == "jaccard" else "Euclidean",
             },
             "map_space": {
                 "name": str(claim.get("map_space", "two-dimensional map")),
@@ -428,5 +466,6 @@ def certify_label_knn(
             "It does not run UMAP, t-SNE, PaCMAP, PHATE, scVelo or AnnData workflows.",
             "A standalone certificate uses unadjusted matched-permutation p-values; callers auditing a family of claims must define and apply their own multiplicity correction.",
             "The specification hash records the selected representation, witnesses and rule but does not prove that they were chosen before inspecting the map unless predeclared is true.",
-        ],
+        ]
+        + [str(item) for item in claim.get("limitations", [])],
     }

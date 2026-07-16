@@ -154,6 +154,7 @@ def _cmd_audit_label_knn(
     map_header: bool,
     labels_header: bool,
     labels_column: str | None,
+    source_distance: str,
 ) -> int:
     try:
         certificate = certify_label_knn(
@@ -164,6 +165,7 @@ def _cmd_audit_label_knn(
             k=k,
             n_permutations=permutations,
             random_seed=seed,
+            source_distance=source_distance,
         )
         errors = validate_certificate(certificate)
         if errors:
@@ -202,6 +204,12 @@ def build_parser() -> argparse.ArgumentParser:
     audit.add_argument("--k", type=int, default=15)
     audit.add_argument("--permutations", type=int, default=199)
     audit.add_argument("--seed", type=int, default=0)
+    audit.add_argument(
+        "--source-distance",
+        choices=["euclidean", "jaccard"],
+        default="euclidean",
+        help="Source-space distance. Jaccard requires binary 0/1 features.",
+    )
     audit.add_argument("--source-header", action="store_true")
     audit.add_argument("--map-header", action="store_true")
     audit.add_argument("--labels-header", action="store_true")
@@ -233,6 +241,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             map_header=args.map_header,
             labels_header=args.labels_header,
             labels_column=args.labels_column,
+            source_distance=args.source_distance,
         )
     parser.error(f"unknown command {args.command}")
     return 2

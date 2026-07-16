@@ -64,6 +64,11 @@ JSON must contain `claim_family` (`cluster` or `gap_separation`) and a non-empty
 `claim_statement`; optional fields such as `project`, `dataset`, `source_space`
 and `map_generator` are copied into the certificate.
 
+Binary source matrices can use Jaccard/Tanimoto neighbourhoods by adding
+`--source-distance jaccard`. The option changes the source-neighbour witness
+and is recorded in the specification hash; it does not by itself establish a
+domain-specific validation claim.
+
 The engine fixes source and map neighborhoods, applies the same shuffled labels
 to both spaces, and reports source, map and map-minus-source empirical
 permutation results. A standalone certificate uses single-claim p-values; it
@@ -106,10 +111,11 @@ The public certificate schema is stored in
 
 ## Scope
 
-This package is intentionally narrow. Version `0.2.0` supports arbitrary
-CSV inputs but only
-label-structured cluster or separation claims through a same-label k-nearest
-neighbor witness in source and map space. It does not run UMAP, t-SNE, PaCMAP,
+This package is intentionally narrow. Version `0.3.0` supports arbitrary
+CSV inputs but only label-structured cluster or separation claims through a
+same-label k-nearest-neighbor witness in source and map space. Euclidean
+source distance remains the default; binary inputs may instead use the
+explicit Jaccard/Tanimoto branch. It does not run UMAP, t-SNE, PaCMAP,
 PHATE, scVelo, AnnData workflows, spatial-omics pipelines or graphical review
 interfaces. The bundled SVG previews are static example artifacts generated
 from the provided coordinates, not manuscript figures.

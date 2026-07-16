@@ -120,3 +120,62 @@ def test_dimension_mismatch_fails():
             {"claim_family": "cluster", "claim_statement": "A and B form clusters"},
             k=1,
         )
+
+
+def test_jaccard_source_distance_is_recorded_and_content_addressed():
+    from claim_map_audit.audit import certify_label_knn
+
+    source = [
+        [1, 1, 0, 0, 0, 0],
+        [1, 1, 1, 0, 0, 0],
+        [1, 0, 1, 0, 0, 0],
+        [1, 1, 0, 1, 0, 0],
+        [0, 0, 0, 1, 1, 0],
+        [0, 0, 0, 1, 1, 1],
+        [0, 0, 0, 1, 0, 1],
+        [0, 0, 1, 1, 1, 0],
+    ]
+    map_coordinates = [
+        [0.0, 0.0], [0.2, 0.0], [0.0, 0.2], [0.2, 0.2],
+        [4.0, 4.0], [4.2, 4.0], [4.0, 4.2], [4.2, 4.2],
+    ]
+    labels = ["A"] * 4 + ["B"] * 4
+    claim = {"claim_family": "cluster", "claim_statement": "Two binary-feature groups form map clusters."}
+
+    jaccard = certify_label_knn(
+        source,
+        map_coordinates,
+        labels,
+        claim,
+        k=2,
+        n_permutations=19,
+        random_seed=7,
+        source_distance="jaccard",
+    )
+    euclidean = certify_label_knn(
+        source,
+        map_coordinates,
+        labels,
+        claim,
+        k=2,
+        n_permutations=19,
+        random_seed=7,
+    )
+
+    assert jaccard["representations"]["source_space"]["distance"] == "Jaccard/Tanimoto"
+    assert "jaccard distance" in jaccard["witnesses"]["source_witness"]
+    assert jaccard["specification"]["specification_id"] != euclidean["specification"]["specification_id"]
+
+
+def test_jaccard_source_distance_rejects_nonbinary_features():
+    from claim_map_audit.audit import certify_label_knn
+
+    with pytest.raises(ValueError, match="requires binary 0/1 features"):
+        certify_label_knn(
+            [[0.0, 0.2], [1.0, 0.0], [0.0, 1.0]],
+            [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]],
+            ["A", "A", "B"],
+            {"claim_family": "cluster", "claim_statement": "A bounded claim."},
+            k=1,
+            source_distance="jaccard",
+        )

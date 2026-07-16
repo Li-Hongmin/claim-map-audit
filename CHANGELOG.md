@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 - 2026-07-16
+
+- Add an explicit `--source-distance jaccard` option for binary molecular or
+  other set-valued feature representations while retaining Euclidean distance
+  as the default.
+- Bind the selected source distance into the certificate specification hash,
+  witness description and representation metadata.
+- Keep the locked `label-knn-single-claim-v1` decision thresholds unchanged;
+  the new distance option does not broaden the held-out validation claim.
+
 ## 0.2.0 - 2026-07-14
 
 - Upgrade the public certificate contract to schema version `0.2.0`.
