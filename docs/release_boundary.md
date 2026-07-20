@@ -2,7 +2,7 @@
 
 This directory is the local source for the standalone public software
 repository `https://github.com/Li-Hongmin/claim-map-audit`. The manuscript-facing
-source and exact public software release are versioned as `v0.3.0`. This is not
+source and exact public software release are versioned as `v0.4.0`. This is not
 the full research workspace and not the full paper-reproduction archive.
 
 ## Included

@@ -126,7 +126,7 @@ The public certificate schema is stored in
 
 ## Scope
 
-This package is intentionally narrow. Version `0.3.0` supports arbitrary
+This package is intentionally narrow. Version `0.4.0` supports arbitrary
 CSV inputs but only label-structured cluster or separation claims through a
 same-label k-nearest-neighbor witness in source and map space. Euclidean
 source distance remains the default; binary inputs may instead use the
