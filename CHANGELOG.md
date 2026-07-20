@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 - 2026-07-20
+
+- Bundle a compact, redistributable snapshot of derived paper results without
+  third-party raw data or journal records.
+- Add `verify-paper-snapshot` to check file hashes, 150 held-out rows, headline
+  numerical identities and seven schema-valid certificates in seconds.
+- Document three reproducibility tiers: frozen-result verification, public
+  implementation reruns and full paper-workflow recomputation.
+
 ## 0.3.0 - 2026-07-16
 
 - Add an explicit `--source-distance jaccard` option for binary molecular or

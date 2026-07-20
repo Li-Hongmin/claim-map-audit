@@ -1,0 +1,134 @@
+{
+  "schema_version": "0.2.0",
+  "certificate_id": "real-pbmc3k-celltype-cluster-supported",
+  "created_utc": "2026-07-15T00:00:00Z",
+  "project": "semantic-fidelity-real-case-study-screen",
+  "claim_family": "cluster",
+  "claim_statement": "The PBMC3k UMAP supports major PBMC cell-type cluster labels relative to the 30D PCA source representation.",
+  "visual_cue": "A precomputed PBMC3k UMAP colored by tutorial marker-interpreted cluster labels.",
+  "data": {
+    "source": "scanpy.datasets.pbmc3k_processed AnnData object.",
+    "n_observations": 2638,
+    "n_features": 1838,
+    "labels": {
+      "name": "pbmc3k_louvain_cell_type_labels",
+      "definition": "Tutorial cell-type labels derived from marker-based interpretation of Louvain clusters in the processed Scanpy PBMC3k object."
+    }
+  },
+  "representations": {
+    "source_space": {
+      "name": "first 30 precomputed PCA coordinates",
+      "distance": "Euclidean"
+    },
+    "map_space": {
+      "name": "precomputed PBMC3k UMAP coordinates",
+      "generator": "Scanpy tutorial processed object",
+      "distance": "Euclidean"
+    }
+  },
+  "reproducibility": {
+    "seed_manifest": "reproducibility/seed_manifest.json",
+    "base_seed": 20261801,
+    "derived_seeds": {
+      "pbmc3k_label_permutations": 20261902
+    },
+    "rng_policy": {
+      "numpy_rng": "numpy.random.default_rng"
+    },
+    "random_variables": {
+      "pbmc3k_label_permutations": "matched permutations of tutorial marker-interpreted PBMC3k cluster labels"
+    },
+    "deterministic_variables": {
+      "dataset_loader": "scanpy.datasets.pbmc3k_processed",
+      "source_space": "first 30 stored PCA components",
+      "map_space": "stored UMAP coordinates",
+      "knn_k": 15
+    },
+    "generator_command": "uv run python semantic_fidelity_paper/scripts/generate_pbmc_positive_control_case_study.py"
+  },
+  "witnesses": {
+    "source_witness": "Same-label kNN enrichment among tutorial marker-interpreted PBMC3k cluster labels in 30D PCA source space.",
+    "map_witness": "Same-label kNN enrichment decoded from the precomputed UMAP display.",
+    "support_rule": "The major cluster claim is supported when source and map label purity are both high and exceed the matched label-permutation null."
+  },
+  "scores": {
+    "source_support": {
+      "value": 0.918019,
+      "metric": "source cell-type kNN purity, k=15",
+      "interpretation": "Cell-type label support in 30D PCA space."
+    },
+    "map_support": {
+      "value": 0.955673,
+      "metric": "map cell-type kNN purity, k=15",
+      "interpretation": "Cell-type label support decoded from the UMAP display."
+    },
+    "precision": {
+      "value": null,
+      "metric": "claim-level precision",
+      "interpretation": "Not yet implemented for this real positive-control certificate."
+    },
+    "recall": {
+      "value": 0.09492,
+      "metric": "source-to-map exact kNN recall, k=15",
+      "interpretation": "Exact neighborhood recall is reported as a qualification, not as the decision criterion for the major label-cluster claim."
+    },
+    "null_calibration": {
+      "value": 0.000999,
+      "metric": "matched permutation p-value for UMAP map cell-type purity",
+      "interpretation": "Matched label permutations hold source and map coordinates fixed while permuting PBMC3k labels.",
+      "n_permutations": 1000,
+      "source_purity_p": 0.000999,
+      "enrichment_gap_p": 0.000999,
+      "source_null_mean": 0.258946,
+      "map_null_mean": 0.258888
+    },
+    "stability": {
+      "value": "not_applicable",
+      "metric": "precomputed processed-object map",
+      "interpretation": "The audit uses stored Scanpy PBMC3k PCA and UMAP coordinates."
+    },
+    "intrinsic_ceiling": {
+      "value": "not_available",
+      "metric": "cell-type cluster ceiling",
+      "interpretation": "No claim-family intrinsic ceiling is available for this real positive-control case."
+    },
+    "support_gap": {
+      "value": 0.037655,
+      "metric": "map minus source cell-type kNN purity",
+      "interpretation": "Positive values indicate that the map retains or strengthens the major label-cluster witness."
+    }
+  },
+  "decision": {
+    "status": "supported",
+    "rationale": "The source representation already has high same-cell-type neighborhood purity and the UMAP retains this major cell-type cluster support under matched label permutations.",
+    "visual_claim_triggered": true,
+    "label_null_screen_status": "passed",
+    "claim_decision_status": "supported",
+    "decision_reason": "Both source and map same-label kNN purities are high and significant under the matched label-permutation screen.",
+    "scope_note": "positive control for marker-interpreted tutorial labels; not an independent cell-type discovery"
+  },
+  "normalized_fields": {
+    "dataset": "pbmc3k",
+    "claim_family": "cluster",
+    "claim_text": "major PBMC3k cell-type clusters in the precomputed UMAP",
+    "reference_representation": "30D stored PCA source representation",
+    "map_representation": "precomputed Scanpy PBMC3k UMAP",
+    "source_witness_set": "same-label kNN enrichment among tutorial marker-interpreted labels in PCA space",
+    "map_decoded_witness_set": "same-label kNN enrichment decoded from UMAP neighborhoods",
+    "source_support": 0.918019,
+    "map_support": 0.955673,
+    "local_recall_loss": 0.90508,
+    "label_null_p": 0.000999,
+    "label_null_q": null,
+    "visual_claim_triggered": true,
+    "unsupported_screen_flag": false,
+    "claim_decision_status": "supported",
+    "decision_reason": "Both source and map same-label kNN purities are high and significant under the matched label-permutation screen.",
+    "scope_note": "positive control for marker-interpreted tutorial labels; not an independent cell-type discovery"
+  },
+  "limitations": [
+    "This is a positive control for major cell-type label-cluster support, not an independent biological discovery.",
+    "The labels are tutorial marker-interpreted Louvain clusters and should not be described as independent external ground truth.",
+    "Exact local-neighborhood recall remains limited; the supported decision applies to the major label-cluster claim, not to one-to-one neighborhood preservation."
+  ]
+}

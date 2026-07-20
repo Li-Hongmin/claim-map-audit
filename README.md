@@ -7,6 +7,10 @@ It lets readers validate certificate JSON files, summarize certificate
 decisions and run seconds-scale synthetic examples that generate reproducible
 claim-level certificates and small code-generated SVG map previews.
 
+It also bundles a compact snapshot of the paper's derived intermediate results.
+Readers can verify its file hashes, headline values and example certificates
+without downloading third-party data or recomputing every embedding.
+
 ## Install
 
 From this subproject:
@@ -20,6 +24,17 @@ For an editable local run:
 ```bash
 uv run claim-map-audit --help
 ```
+
+Verify the bundled paper-results snapshot in seconds:
+
+```bash
+uv run claim-map-audit verify-paper-snapshot
+```
+
+The command checks 19 derived JSON/CSV artifacts, all 150 held-out records and
+seven certificates. See [reproducibility tiers](docs/reproducibility_tiers.md)
+for the boundary between this frozen-result check, public implementation reruns
+and the full paper-workflow archive.
 
 ## Quickstart
 
@@ -127,7 +142,8 @@ precision is left unevaluated rather than being replaced by label purity. The
 was fixed before inspecting the map; the hash alone records choices but cannot
 prove when they were made.
 
-The package is the reusable method surface. Full paper reproduction artifacts,
+The package is the reusable method surface. It includes only a compact derived
+paper-results snapshot for fast verification. Full paper reproduction outputs,
 large biological data, internal review material and journal submission records
 belong in separate review or archive packages.
 

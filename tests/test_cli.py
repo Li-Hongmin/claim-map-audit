@@ -27,6 +27,17 @@ def test_cli_example_and_validate(tmp_path):
     assert "Validated 1 certificate file(s)." in validate.stdout
 
 
+def test_cli_verifies_bundled_paper_snapshot():
+    result = run_cli("verify-paper-snapshot")
+
+    assert result.returncode == 0, result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["pass"] is True
+    assert payload["files_verified"] == 19
+    assert payload["certificates_validated"] == 7
+    assert payload["headline_results"]["heldout_agreement"] == "142/150"
+
+
 def test_cli_validate_rejects_malformed_certificate(tmp_path):
     malformed = tmp_path / "malformed.json"
     malformed.write_text(json.dumps({"decision": {"status": "supported"}}), encoding="utf-8")

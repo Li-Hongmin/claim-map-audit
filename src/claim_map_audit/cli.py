@@ -12,6 +12,7 @@ from typing import Sequence
 from .audit import certify_label_knn
 from .certificates import load_certificate, validate_certificate, write_certificate
 from .examples import run_example
+from .paper_snapshot import verify_paper_snapshot
 from .summary import summarize_certificates
 
 
@@ -59,6 +60,13 @@ def _cmd_example(name: str, output: Path) -> int:
         return 2
     print(f"Wrote example '{name}' to {output}")
     return 0
+
+
+def _cmd_verify_paper_snapshot(snapshot: Path | None) -> int:
+    result = verify_paper_snapshot(snapshot)
+    stream = sys.stdout if result["pass"] else sys.stderr
+    print(json.dumps(result, indent=2, sort_keys=True), file=stream)
+    return 0 if result["pass"] else 2
 
 
 def _read_numeric_csv(path: Path, *, has_header: bool, name: str) -> list[list[float]]:
@@ -192,6 +200,16 @@ def build_parser() -> argparse.ArgumentParser:
     example.add_argument("name", choices=["null-cluster", "supported-cluster"])
     example.add_argument("--output", required=True, type=Path)
 
+    snapshot = subparsers.add_parser(
+        "verify-paper-snapshot",
+        help="Verify the bundled compact paper-results snapshot and headline values.",
+    )
+    snapshot.add_argument(
+        "--snapshot",
+        type=Path,
+        help="Optional snapshot directory; defaults to the copy bundled with the package.",
+    )
+
     audit = subparsers.add_parser(
         "audit-label-knn",
         help="Audit a label-structured claim from source, map and label CSV files.",
@@ -227,6 +245,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_summarize(args.certificates)
     if args.command == "example":
         return _cmd_example(args.name, args.output)
+    if args.command == "verify-paper-snapshot":
+        return _cmd_verify_paper_snapshot(args.snapshot)
     if args.command == "audit-label-knn":
         return _cmd_audit_label_knn(
             args.source,

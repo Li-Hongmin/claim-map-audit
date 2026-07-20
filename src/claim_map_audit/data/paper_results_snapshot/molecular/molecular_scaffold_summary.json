@@ -1,0 +1,217 @@
+{
+  "artifact": "molecular_scaffold_audit",
+  "created_utc": "2026-07-15T00:00:00Z",
+  "dataset": {
+    "input_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+    "minimum_scaffold_group_size": 10,
+    "n_invalid_molecules": 11,
+    "n_rows": 2050,
+    "n_selected_molecules": 424,
+    "n_selected_scaffolds": 14,
+    "n_valid_acyclic_or_empty_scaffold": 99,
+    "n_valid_molecules": 2039,
+    "name": "MoleculeNet BBBP",
+    "selected_scaffold_sizes": [
+      137,
+      76,
+      26,
+      26,
+      24,
+      21,
+      18,
+      17,
+      16,
+      15,
+      15,
+      12,
+      11,
+      10
+    ],
+    "source_url": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv"
+  },
+  "locality_threshold_sensitivity": {
+    "analysis_role": "post hoc specification sensitivity; not a replacement for the locked primary decision",
+    "locked_boundary": 0.35,
+    "observed_loss": 0.35684,
+    "status_at_locked_boundary": "uncertain",
+    "support_crossover": 0.35684
+  },
+  "primary_claim": "The displayed UMAP preserves recurrent Bemis-Murcko scaffold-family neighbourhoods present in the Morgan-fingerprint source representation.",
+  "primary_decision": {
+    "multiplicity_scope": "single_claim_no_bh_adjustment",
+    "rationale": "The triggered claim does not satisfy the prespecified supported or unsupported rule.",
+    "rule_id": "label-knn-single-claim-v1",
+    "status": "uncertain",
+    "visual_claim_triggered": true
+  },
+  "primary_scores": {
+    "intrinsic_ceiling": {
+      "interpretation": "the lightweight audit does not estimate a two-dimensional ceiling",
+      "metric": "not evaluated",
+      "value": null
+    },
+    "map_support": {
+      "interpretation": "higher values indicate map-space visual support",
+      "metric": "map same-label kNN purity",
+      "value": 0.892689
+    },
+    "null_calibration": {
+      "interpretation": "no BH adjustment is applied to a standalone certificate",
+      "metric": "single-claim matched label-permutation p-value",
+      "value": 0.001
+    },
+    "precision": {
+      "interpretation": "claim-level precision is not inferred from label purity",
+      "metric": "not evaluated",
+      "value": null
+    },
+    "recall": {
+      "interpretation": "fraction of source-space neighbors recovered in the map",
+      "metric": "exact source-to-map kNN recall",
+      "value": 0.64316
+    },
+    "source_support": {
+      "interpretation": "higher values indicate source-space support",
+      "metric": "source same-label kNN purity",
+      "value": 0.885849
+    },
+    "stability": {
+      "interpretation": "the lightweight audit does not run embedding stability checks",
+      "metric": "not evaluated",
+      "value": null
+    }
+  },
+  "representation": {
+    "fingerprint": "Morgan radius 2, 1024 bits",
+    "map": "UMAP with Jaccard input distance",
+    "source_distance": "Jaccard/Tanimoto"
+  },
+  "reproducibility": {
+    "artifact": "molecular_scaffold_audit",
+    "base_seed": 20267000,
+    "cli_args": {
+      "created_utc": "2026-07-15T00:00:00Z",
+      "input": "semantic_fidelity_paper/data/BBBP.csv",
+      "output_dir": "semantic_fidelity_paper/outputs/molecular_scaffold_audit"
+    },
+    "depends_on": [],
+    "derived_seeds": {
+      "primary_label_permutations": 20267071,
+      "secondary_label_permutations": 20267072,
+      "tertiary_label_permutations": 20267073
+    },
+    "deterministic_variables": {
+      "claim_boundary": "preservation of recurrent scaffold-family neighbourhoods, not BBB penetration prediction or broad chemistry validation",
+      "fingerprint": "RDKit Morgan radius 2, 1024 bits",
+      "input_filter": "valid molecule, non-empty Bemis-Murcko scaffold and scaffold frequency at least 10",
+      "source_neighborhoods": "Jaccard/Tanimoto distance with deterministic row-index tie breaking"
+    },
+    "parameters": {
+      "algorithm_seeds": [
+        20267011,
+        20267029,
+        20267047
+      ],
+      "dataset": "MoleculeNet BBBP",
+      "dataset_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "fingerprint": "Morgan radius 2, 1024 bits",
+      "k_values": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "knn_k": 10,
+      "n_permutations": 999,
+      "scaffold_definition": "non-empty Bemis-Murcko scaffold represented by at least 10 valid molecules",
+      "source_distance": "Jaccard/Tanimoto",
+      "umap_min_dist": 0.1,
+      "umap_n_neighbors": 15
+    },
+    "random_variables": {
+      "label_permutations": "999 matched scaffold-label permutations per map",
+      "workflow_embeddings": "three prespecified UMAP random states"
+    },
+    "rng_policy": {
+      "floating_point_policy": "Use Python float arithmetic and preserve generated summaries for exact audit.",
+      "numpy_bit_generator": "PCG64",
+      "numpy_rng": "numpy.random.default_rng",
+      "python_rng": "random.Random",
+      "python_rng_algorithm": "MT19937",
+      "seed_derivation": "derived_seed = base_seed + offset",
+      "tie_breaking": "deterministic smallest sample index"
+    },
+    "runtime": {
+      "platform": "macOS-26.5.2-arm64-arm-64bit",
+      "python_implementation": "CPython",
+      "python_version": "3.11.14"
+    },
+    "schema_version": "0.1.0",
+    "seed_manifest": "reproducibility/seed_manifest.json"
+  },
+  "scope": "one bounded molecular scaffold-map application; not broad chemistry validation",
+  "seed_runs": [
+    {
+      "algorithm": "UMAP",
+      "algorithm_seed": 20267011,
+      "gap_p": 0.11,
+      "k": 10,
+      "local_recall_loss": 0.35684,
+      "map_minus_source": 0.00684,
+      "map_null_mean": 0.156953,
+      "map_p": 0.001,
+      "map_purity": 0.892689,
+      "n_observations": 424,
+      "n_scaffolds": 14,
+      "source_map_knn_recall": 0.64316,
+      "source_null_mean": 0.156891,
+      "source_p": 0.001,
+      "source_purity": 0.885849,
+      "status": "uncertain"
+    },
+    {
+      "algorithm": "UMAP",
+      "algorithm_seed": 20267029,
+      "gap_p": 0.019,
+      "k": 10,
+      "local_recall_loss": 0.352594,
+      "map_minus_source": 0.0125,
+      "map_null_mean": 0.157027,
+      "map_p": 0.001,
+      "map_purity": 0.898349,
+      "n_observations": 424,
+      "n_scaffolds": 14,
+      "source_map_knn_recall": 0.647406,
+      "source_null_mean": 0.156859,
+      "source_p": 0.001,
+      "source_purity": 0.885849,
+      "status": "uncertain"
+    },
+    {
+      "algorithm": "UMAP",
+      "algorithm_seed": 20267047,
+      "gap_p": 0.003,
+      "k": 10,
+      "local_recall_loss": 0.358491,
+      "map_minus_source": 0.016981,
+      "map_null_mean": 0.156987,
+      "map_p": 0.001,
+      "map_purity": 0.90283,
+      "n_observations": 424,
+      "n_scaffolds": 14,
+      "source_map_knn_recall": 0.641509,
+      "source_null_mean": 0.156792,
+      "source_p": 0.001,
+      "source_purity": 0.885849,
+      "status": "uncertain"
+    }
+  ],
+  "selection_contract_sha256": "c110c4f595f1d606911ae251c7d6740d0eb6013bffa796b02e95aa428f1cde36",
+  "software_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "rdkit": "2026.3.3",
+    "scikit-learn": "1.8.0",
+    "umap-learn": "0.5.12"
+  }
+}

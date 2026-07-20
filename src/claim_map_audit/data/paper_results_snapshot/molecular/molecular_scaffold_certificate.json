@@ -1,0 +1,187 @@
+{
+  "calibration": [
+    {
+      "interpretation": "The same shuffled labels are evaluated on fixed source and map neighborhoods; p-values are scoped to this one claim.",
+      "map_null_interval_95": [
+        0.144575,
+        0.171226
+      ],
+      "map_null_mean": 0.157007,
+      "map_observed": 0.892689,
+      "map_p": 0.001,
+      "method": "matched_label_permutation_single_claim",
+      "n_resamples": 999,
+      "null_interval_95": {
+        "map": [
+          0.144575,
+          0.171226
+        ],
+        "map_minus_source": [
+          -0.011333,
+          0.010861
+        ],
+        "source": [
+          0.144104,
+          0.170059
+        ]
+      },
+      "null_mean": {
+        "map": 0.157007,
+        "map_minus_source": -9.6e-05,
+        "map_minus_source_p": 0.107,
+        "source": 0.157103
+      },
+      "seed": 20267071,
+      "source_null_interval_95": [
+        0.144104,
+        0.170059
+      ],
+      "source_null_mean": 0.157103,
+      "source_observed": 0.885849,
+      "source_p": 0.001,
+      "witness": "same-label kNN purity and map-minus-source purity gap"
+    }
+  ],
+  "certificate_id": "claim-map-audit-cfab648d95a14f2590ca",
+  "claim_family": "cluster",
+  "claim_statement": "The displayed UMAP preserves recurrent Bemis-Murcko scaffold-family neighbourhoods present in the Morgan-fingerprint source representation.",
+  "created_utc": "2026-07-15T00:00:00Z",
+  "data": {
+    "labels": {
+      "definition": "non-empty scaffold represented by at least ten valid BBBP molecules",
+      "name": "recurrent Bemis-Murcko scaffold family"
+    },
+    "n_features": 1024,
+    "n_observations": 424,
+    "source": "MoleculeNet BBBP downloaded from the registered DeepChem endpoint"
+  },
+  "decision": {
+    "multiplicity_scope": "single_claim_no_bh_adjustment",
+    "rationale": "The triggered claim does not satisfy the prespecified supported or unsupported rule.",
+    "rule_id": "label-knn-single-claim-v1",
+    "status": "uncertain",
+    "visual_claim_triggered": true
+  },
+  "limitations": [
+    "This public implementation covers label-structured cluster or separation claims only.",
+    "It does not run UMAP, t-SNE, PaCMAP, PHATE, scVelo or AnnData workflows.",
+    "A standalone certificate uses unadjusted matched-permutation p-values; callers auditing a family of claims must define and apply their own multiplicity correction.",
+    "The specification hash records the selected representation, witnesses and rule but does not prove that they were chosen before inspecting the map unless predeclared is true.",
+    "The molecular application is a single scoped case and does not validate the rule across chemistry datasets.",
+    "The held-out generator study used Euclidean source representations and does not independently validate Jaccard/Tanimoto source neighbourhoods.",
+    "The claim concerns recurrent scaffold-family neighbourhoods, not blood-brain barrier penetration prediction or molecular mechanism."
+  ],
+  "normalized_fields": {
+    "claim_decision_status": "uncertain",
+    "claim_family": "cluster",
+    "claim_text": "The displayed UMAP preserves recurrent Bemis-Murcko scaffold-family neighbourhoods present in the Morgan-fingerprint source representation.",
+    "dataset": "MoleculeNet BBBP recurrent-scaffold subset",
+    "decision_reason": "The triggered claim does not satisfy the prespecified supported or unsupported rule.",
+    "label_null_p": 0.001,
+    "label_null_q": null,
+    "local_recall_loss": 0.35684,
+    "map_decoded_witness_set": "same-label 10-nearest-neighbor purity in map space",
+    "map_representation": "two-dimensional UMAP",
+    "map_support": 0.892689,
+    "reference_representation": "Morgan radius-2 1024-bit fingerprints",
+    "scope_note": "label-neighborhood audit for one prespecified claim; p-values are not a multi-certificate false-discovery guarantee",
+    "source_support": 0.885849,
+    "source_witness_set": "same-label 10-nearest-neighbor purity in source space (jaccard distance)",
+    "unsupported_screen_flag": false,
+    "visual_claim_triggered": true
+  },
+  "project": "MoleculeNet BBBP recurrent-scaffold audit",
+  "representations": {
+    "map_space": {
+      "distance": "Euclidean",
+      "generator": "UMAP metric=jaccard, n_neighbors=15, min_dist=0.1, random_state=20267011",
+      "name": "two-dimensional UMAP"
+    },
+    "source_space": {
+      "distance": "Jaccard/Tanimoto",
+      "name": "Morgan radius-2 1024-bit fingerprints"
+    }
+  },
+  "reproducibility": {
+    "base_seed": 20267071,
+    "deterministic_variables": {
+      "k": 10,
+      "tie_breaking": "smallest row index"
+    },
+    "random_variables": {
+      "n_permutations": 999
+    },
+    "rng_policy": {
+      "permutation_test": "Python random.Random with fixed seed"
+    },
+    "seed_manifest": "semantic_fidelity_paper/reproducibility/seed_manifest.json"
+  },
+  "schema_version": "0.2.0",
+  "scores": {
+    "intrinsic_ceiling": {
+      "interpretation": "the lightweight audit does not estimate a two-dimensional ceiling",
+      "metric": "not evaluated",
+      "value": null
+    },
+    "map_support": {
+      "interpretation": "higher values indicate map-space visual support",
+      "metric": "map same-label kNN purity",
+      "value": 0.892689
+    },
+    "null_calibration": {
+      "interpretation": "no BH adjustment is applied to a standalone certificate",
+      "metric": "single-claim matched label-permutation p-value",
+      "value": 0.001
+    },
+    "precision": {
+      "interpretation": "claim-level precision is not inferred from label purity",
+      "metric": "not evaluated",
+      "value": null
+    },
+    "recall": {
+      "interpretation": "fraction of source-space neighbors recovered in the map",
+      "metric": "exact source-to-map kNN recall",
+      "value": 0.64316
+    },
+    "source_support": {
+      "interpretation": "higher values indicate source-space support",
+      "metric": "source same-label kNN purity",
+      "value": 0.885849
+    },
+    "stability": {
+      "interpretation": "the lightweight audit does not run embedding stability checks",
+      "metric": "not evaluated",
+      "value": null
+    }
+  },
+  "specification": {
+    "input_hashes": {
+      "labels_sha256": "a65e551fb35a313ae581ae641665a60946a788f2e48261242b5640f8876c52c2",
+      "map_sha256": "768bdea847fc6b653110862704dcad39aca6aa535c48133e77f9ad113e1902e8",
+      "source_sha256": "72153ff9e744a4ba774d60f98683ed77a3966de475b33a2120455e1107b3c0ec"
+    },
+    "predeclared": true,
+    "rule": {
+      "claim_family": "cluster",
+      "k": 10,
+      "map_representation": "two-dimensional UMAP",
+      "map_witness": "same-label 10-nearest-neighbor purity in map space",
+      "maximum_supported_local_recall_loss": 0.35,
+      "minimum_enrichment_gap": 0.1,
+      "multiplicity_scope": "single_claim_no_bh_adjustment",
+      "permutation_alpha": 0.1,
+      "rule_id": "label-knn-single-claim-v1",
+      "source_distance": "jaccard",
+      "source_representation": "Morgan radius-2 1024-bit fingerprints",
+      "source_witness": "same-label 10-nearest-neighbor purity in source space (jaccard distance)",
+      "trigger": "map_p <= alpha or map_purity - label_null_purity >= minimum_enrichment_gap"
+    },
+    "specification_id": "sha256:cfd5a91a6c181daf912edfc4d7e90e744fcf4f49c4e22ca62def0273795cade6"
+  },
+  "visual_cue": "scaffold-coloured islands in a two-dimensional molecular map",
+  "witnesses": {
+    "map_witness": "same-label 10-nearest-neighbor purity in map space",
+    "source_witness": "same-label 10-nearest-neighbor purity in source space (jaccard distance)",
+    "support_rule": "single-claim matched-permutation rule plus exact source-to-map kNN recall"
+  }
+}

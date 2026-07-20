@@ -1,0 +1,176 @@
+{
+  "reproducibility": {
+    "artifact": "simplex_hub",
+    "seed_manifest": "reproducibility/seed_manifest.json",
+    "schema_version": "0.1.0",
+    "rng_policy": {
+      "python_rng": "random.Random",
+      "python_rng_algorithm": "MT19937",
+      "numpy_rng": "numpy.random.default_rng",
+      "numpy_bit_generator": "PCG64",
+      "seed_derivation": "derived_seed = base_seed + offset",
+      "tie_breaking": "deterministic smallest sample index",
+      "floating_point_policy": "Use Python float arithmetic and preserve generated summaries for exact audit."
+    },
+    "base_seed": null,
+    "derived_seeds": {},
+    "parameters": {
+      "n_leaves": 18,
+      "first_radius": 120.0,
+      "radial_step": 120.0
+    },
+    "random_variables": {},
+    "deterministic_variables": {
+      "semantic_edges": "center has nearest neighbor leaf 1; every leaf has center as nearest neighbor",
+      "planar_layout": "six angular slots with radial layers",
+      "decoded_ties": "smallest sample index"
+    },
+    "depends_on": [],
+    "cli_args": {
+      "n_leaves": 18,
+      "output_dir": "semantic_fidelity_paper/outputs/simplex_hub",
+      "first_radius": 120.0,
+      "radial_step": 120.0
+    },
+    "runtime": {
+      "python_version": "3.11.14",
+      "python_implementation": "CPython",
+      "platform": "macOS-26.5.2-arm64-arm-64bit"
+    }
+  },
+  "metrics": {
+    "n_leaves": 18,
+    "n_points": 19,
+    "hub_load_h1": 18,
+    "theorem_upper_bound": 0.368421052631579,
+    "realized_fidelity": 0.3684210526315789,
+    "recovered_semantic_edges": 7,
+    "total_semantic_edges": 19,
+    "semantic_center_neighbor": 1
+  },
+  "semantic_edges": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0
+  },
+  "decoded_edges": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 1,
+    "8": 2,
+    "9": 3,
+    "10": 4,
+    "11": 5,
+    "12": 6,
+    "13": 7,
+    "14": 8,
+    "15": 9,
+    "16": 10,
+    "17": 11,
+    "18": 12
+  },
+  "planar_coordinates": {
+    "0": [
+      0.0,
+      0.0
+    ],
+    "1": [
+      120.0,
+      0.0
+    ],
+    "2": [
+      60.0,
+      103.923048
+    ],
+    "3": [
+      -60.0,
+      103.923048
+    ],
+    "4": [
+      -120.0,
+      0.0
+    ],
+    "5": [
+      -60.0,
+      -103.923048
+    ],
+    "6": [
+      60.0,
+      -103.923048
+    ],
+    "7": [
+      240.0,
+      0.0
+    ],
+    "8": [
+      120.0,
+      207.846097
+    ],
+    "9": [
+      -120.0,
+      207.846097
+    ],
+    "10": [
+      -240.0,
+      0.0
+    ],
+    "11": [
+      -120.0,
+      -207.846097
+    ],
+    "12": [
+      120.0,
+      -207.846097
+    ],
+    "13": [
+      360.0,
+      0.0
+    ],
+    "14": [
+      180.0,
+      311.769145
+    ],
+    "15": [
+      -180.0,
+      311.769145
+    ],
+    "16": [
+      -360.0,
+      0.0
+    ],
+    "17": [
+      -180.0,
+      -311.769145
+    ],
+    "18": [
+      180.0,
+      -311.769145
+    ]
+  },
+  "notes": [
+    "Semantic nearest-neighbor ties are broken by the smallest sample index.",
+    "The planar layout is admissible because all displayed coordinates are pairwise distinct.",
+    "With the default choice radial_step = first_radius, the planar chain reaches the theorem upper bound for n_leaves >= 6 under the chosen tie-breaking rule."
+  ]
+}

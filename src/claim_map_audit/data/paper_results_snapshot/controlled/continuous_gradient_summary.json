@@ -1,0 +1,89 @@
+{
+  "reproducibility": {
+    "artifact": "continuous_gradient_separation_illusion",
+    "seed_manifest": "reproducibility/seed_manifest.json",
+    "schema_version": "0.1.0",
+    "rng_policy": {
+      "python_rng": "random.Random",
+      "python_rng_algorithm": "MT19937",
+      "numpy_rng": "numpy.random.default_rng",
+      "numpy_bit_generator": "PCG64",
+      "seed_derivation": "derived_seed = base_seed + offset",
+      "tie_breaking": "deterministic smallest sample index",
+      "floating_point_policy": "Use Python float arithmetic and preserve generated summaries for exact audit."
+    },
+    "base_seed": 20260519,
+    "derived_seeds": {
+      "latent_jitter": 20260519,
+      "source_noise": 20260620,
+      "projection_axis_x": 20260820,
+      "projection_axis_y": 20260920
+    },
+    "parameters": {
+      "n_points": 480,
+      "dimension": 8,
+      "n_bands": 4,
+      "knn_k": 12
+    },
+    "random_variables": {
+      "latent_jitter": "uniform jitter in [-0.002, 0.002] before sorting latent values",
+      "source_noise": "independent Gaussian coordinate noise N(0, 0.11)",
+      "projection_axis_x": "normalized Gaussian random vector",
+      "projection_axis_y": "normalized Gaussian random vector"
+    },
+    "deterministic_variables": {
+      "band_labels": "contiguous intervals along sorted latent coordinate",
+      "artifact_centers": "fixed four-band zig-zag centers for n_bands = 4",
+      "artifact_jitter": "index-scaled perturbation 1e-4 * (index + 1)"
+    },
+    "depends_on": [],
+    "cli_args": {
+      "n_points": 480,
+      "dimension": 8,
+      "n_bands": 4,
+      "seed": 20260519,
+      "knn_k": 12,
+      "output_dir": "semantic_fidelity_paper/outputs/continuous_gradient_separation"
+    },
+    "runtime": {
+      "python_version": "3.11.14",
+      "python_implementation": "CPython",
+      "platform": "macOS-26.5.2-arm64-arm-64bit"
+    }
+  },
+  "diagnostics": {
+    "n_points": 480,
+    "dimension": 8,
+    "n_bands": 4,
+    "knn_k": 12,
+    "source_same_band_purity": 0.9092013888888888,
+    "map_same_band_purity": 1.0,
+    "source_boundary_crossing": 0.2748842592592592,
+    "map_boundary_crossing": 0.0,
+    "source_silhouette": 0.3353232809109234,
+    "map_silhouette": 0.9496171051004276,
+    "source_mean_latent_gap": 0.02799842986439605,
+    "map_mean_latent_gap": 0.04781266358495709
+  },
+  "notes": [
+    "This prototype is a constructive counterexample rather than a benchmark on named DR algorithms.",
+    "Band labels are contiguous latent intervals, so the source semantics are gradient-like rather than cluster-like.",
+    "The artifact display remains admissible because each displayed coordinate is unique up to a small index-scaled perturbation."
+  ],
+  "latent_value_range": [
+    0.002487790135843208,
+    1.0
+  ],
+  "source_projection_bounds": [
+    -0.9087375437085634,
+    -0.7999266097311417,
+    0.6987509451355167,
+    0.8131520693062131
+  ],
+  "artifact_map_bounds": [
+    -274.45746179605305,
+    -187.88462725038437,
+    253.27561422680427,
+    176.16548313241657
+  ]
+}

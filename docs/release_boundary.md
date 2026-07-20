@@ -11,6 +11,8 @@ the full research workspace and not the full paper-reproduction archive.
 - Python package under `src/claim_map_audit/`.
 - Certificate schema under `schema/`.
 - Small deterministic synthetic examples.
+- A compact derived paper-results snapshot with per-file SHA-256 hashes and a
+  seconds-scale verifier; no third-party raw data are included.
 - Tests that run without network access and without large biological data.
 
 ## Excluded
@@ -18,7 +20,8 @@ the full research workspace and not the full paper-reproduction archive.
 - Manuscript source files and manuscript PDFs.
 - Journal tracking-system records, enquiry packets and internal editorial
   simulations.
-- Full paper-reproduction outputs and large generated staging archives.
+- Full paper-reproduction outputs and large generated staging archives. The
+  compact snapshot is an explicit derived-record exception, not a full archive.
 - AnnData, loom, HDF5, RDS, MTX, FASTQ, BAM, CRAM or similar large biological
   data files.
 - Legacy project archives and prior exploratory tracks.

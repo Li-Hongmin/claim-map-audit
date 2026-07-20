@@ -1,0 +1,68 @@
+{
+  "by_scenario": {
+    "label_constructed_islands": {
+      "agreement": 1.0,
+      "agreement_wilson_95": [
+        0.9286524008666414,
+        1.0
+      ],
+      "correct": 50,
+      "expected_status": "unsupported",
+      "n": 50,
+      "observed_status_counts": {
+        "unsupported": 50
+      },
+      "visual_claim_trigger_rate": 1.0,
+      "visual_claim_triggered": 50
+    },
+    "null_labels_no_cue": {
+      "agreement": 0.84,
+      "agreement_wilson_95": [
+        0.7148578393696501,
+        0.916625793219666
+      ],
+      "correct": 42,
+      "expected_status": "not_triggered",
+      "n": 50,
+      "observed_status_counts": {
+        "not_triggered": 42,
+        "uncertain": 8
+      },
+      "visual_claim_trigger_rate": 0.16,
+      "visual_claim_triggered": 8
+    },
+    "source_preserving_clusters": {
+      "agreement": 1.0,
+      "agreement_wilson_95": [
+        0.9286524008666414,
+        1.0
+      ],
+      "correct": 50,
+      "expected_status": "supported",
+      "n": 50,
+      "observed_status_counts": {
+        "supported": 50
+      },
+      "visual_claim_trigger_rate": 1.0,
+      "visual_claim_triggered": 50
+    }
+  },
+  "n_independent_data_generations": 150,
+  "n_per_scenario": 50,
+  "overall": {
+    "agreement_wilson_95": [
+      0.8982961216180454,
+      0.9727304600798061
+    ],
+    "correct": 142,
+    "exact_expected_status_agreement": 0.9466666666666667,
+    "n": 150,
+    "uncertain": 8,
+    "uncertain_rate": 0.05333333333333334
+  },
+  "protocol_id": "label-knn-held-out-generator-validation-v1",
+  "protocol_sha256": "d46c7e9cc87dc9ada45a476372cf3109aafea62b13bddc4d549c3b7d2059e627",
+  "rule_id": "label-knn-single-claim-v1",
+  "scope": "held-out validation of the narrow public label-neighborhood rule; not validation of every certificate witness family",
+  "threshold_tuning_on_evaluation_seeds": false
+}

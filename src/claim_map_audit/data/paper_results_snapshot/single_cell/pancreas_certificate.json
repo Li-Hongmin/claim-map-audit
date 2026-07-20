@@ -1,0 +1,422 @@
+{
+  "schema_version": "0.2.0",
+  "certificate_id": "real-pancreas-continuity-pilot",
+  "created_utc": "2026-07-09T13:40:10Z",
+  "project": "semantic-fidelity-real-biology-pilot",
+  "claim_family": "trajectory_continuity",
+  "claim_statement": "Apparent endocrine fate islands in a two-dimensional pancreas map should not be interpreted as loss of source-space developmental continuity without witness support.",
+  "visual_cue": "Precomputed scVelo pancreas UMAP colored by endocrine commitment labels.",
+  "data": {
+    "source": "scVelo pancreas endocrinogenesis dataset from Bastidas-Ponce et al.; loaded via scvelo.datasets.pancreas().",
+    "n_observations": 3696,
+    "n_features": 27998,
+    "labels": {
+      "name": "clusters",
+      "definition": "Ordered pancreatic epithelial, endocrine progenitor and endocrine fate annotations.",
+      "order": [
+        "Ductal",
+        "Ngn3 low EP",
+        "Ngn3 high EP",
+        "Pre-endocrine",
+        "Alpha",
+        "Beta",
+        "Delta",
+        "Epsilon"
+      ]
+    }
+  },
+  "representations": {
+    "source_space": {
+      "name": "scVelo PCA representation",
+      "distance": "Euclidean on first 30 PCA coordinates"
+    },
+    "map_space": {
+      "name": "scVelo precomputed UMAP",
+      "generator": "scvelo pancreas tutorial object",
+      "distance": "Euclidean"
+    }
+  },
+  "reproducibility": {
+    "seed_manifest": "reproducibility/seed_manifest.json",
+    "base_seed": 20261101,
+    "derived_seeds": {
+      "label_permutations": 20261402,
+      "boundary_global_permutations": 20261412,
+      "boundary_within_stage_permutations": 20261413,
+      "dpt_global_permutations": 20261414,
+      "dpt_within_stage_permutations": 20261415,
+      "velocity_time_global_permutations": 20261416,
+      "velocity_time_within_stage_permutations": 20261417
+    },
+    "rng_policy": {
+      "numpy_rng": "numpy.random.default_rng"
+    },
+    "random_variables": {
+      "label_permutations": "matched permutations of ordered fate labels",
+      "trajectory_permutations": "global and within-stage permutations of ordered stage, DPT or velocity pseudotime"
+    },
+    "deterministic_variables": {
+      "cluster_order": [
+        "Ductal",
+        "Ngn3 low EP",
+        "Ngn3 high EP",
+        "Pre-endocrine",
+        "Alpha",
+        "Beta",
+        "Delta",
+        "Epsilon"
+      ],
+      "knn_k": 15,
+      "velocity_model": "scvelo_deterministic",
+      "velocity_top_targets_per_cell": 5
+    },
+    "generator_command": "uv run python semantic_fidelity_paper/scripts/generate_real_biology_audit_pilot.py"
+  },
+  "witnesses": {
+    "source_witness": "Source-space kNN edges crossing adjacent endocrine commitment labels, source-space diffusion-pseudotime continuity and deterministic scVelo velocity-graph targets.",
+    "map_witness": "Map-space kNN edges crossing adjacent endocrine commitment labels, map-decoded diffusion-pseudotime continuity and map recovery of deterministic scVelo velocity-graph targets.",
+    "support_rule": "A continuity claim is unsupported if adjacent-boundary, diffusion-pseudotime or velocity witnesses are suppressed in map space; low local recall qualifies exact local-neighborhood claims."
+  },
+  "scores": {
+    "source_support": {
+      "value": 0.1119,
+      "metric": "source adjacent-boundary crossing, k=15",
+      "interpretation": "Adjacent fate-boundary witness rate in source PCA space."
+    },
+    "map_support": {
+      "value": 0.1092,
+      "metric": "map adjacent-boundary crossing, k=15",
+      "interpretation": "Adjacent fate-boundary witness rate in the displayed UMAP."
+    },
+    "precision": {
+      "value": null,
+      "metric": "claim-level precision",
+      "interpretation": "Not implemented for this certificate."
+    },
+    "recall": {
+      "value": 0.2572,
+      "metric": "source-to-map kNN recall, k=15",
+      "interpretation": "Fraction of source-space local neighbors recovered in the map."
+    },
+    "null_calibration": {
+      "value": 0.001,
+      "metric": "matched label-permutation p-value for map fate-label purity",
+      "interpretation": "Pilot label-null calibration for fate-label neighborhood enrichment.",
+      "n_permutations": 1000,
+      "source_purity": 0.8612,
+      "map_purity": 0.8701,
+      "map_minus_source_enrichment": 0.0088,
+      "source_purity_p": 0.001,
+      "map_purity_p": 0.001,
+      "enrichment_gap_p": 0.001,
+      "source_null_mean": 0.1663,
+      "map_null_mean": 0.1664,
+      "gap_null_mean": 0.0001
+    },
+    "stability": {
+      "value": "not_available",
+      "metric": "algorithm seed stability",
+      "interpretation": "This audit uses a precomputed UMAP for the first audit."
+    },
+    "intrinsic_ceiling": {
+      "value": "not_available",
+      "metric": "trajectory intrinsic ceiling",
+      "interpretation": "No trajectory-specific intrinsic ceiling is available yet."
+    },
+    "continuity_loss": {
+      "value": 0.0027,
+      "metric": "source minus map adjacent-boundary crossing",
+      "interpretation": "Positive values indicate continuity suppression."
+    },
+    "source_pseudotime_continuity": {
+      "value": 0.9834,
+      "metric": "source DPT neighbor continuity, k=15",
+      "interpretation": "One minus mean source-neighbor diffusion-pseudotime distance."
+    },
+    "map_pseudotime_continuity": {
+      "value": 0.9845,
+      "metric": "map DPT neighbor continuity, k=15",
+      "interpretation": "One minus mean map-neighbor diffusion-pseudotime distance."
+    },
+    "pseudotime_continuity_loss": {
+      "value": 0.0,
+      "metric": "source minus map DPT continuity",
+      "interpretation": "Positive values indicate pseudotime-continuity suppression in the map."
+    },
+    "source_velocity_pseudotime_continuity": {
+      "value": 0.9871,
+      "metric": "source velocity-pseudotime neighbor continuity, k=15",
+      "interpretation": "One minus mean source-neighbor deterministic-velocity-pseudotime distance."
+    },
+    "map_velocity_pseudotime_continuity": {
+      "value": 0.9893,
+      "metric": "map velocity-pseudotime neighbor continuity, k=15",
+      "interpretation": "One minus mean map-neighbor deterministic-velocity-pseudotime distance."
+    },
+    "velocity_pseudotime_continuity_loss": {
+      "value": 0.0,
+      "metric": "source minus map velocity-pseudotime continuity",
+      "interpretation": "Positive values indicate velocity-pseudotime continuity suppression in the map."
+    },
+    "velocity_target_recall": {
+      "value": 0.0701,
+      "metric": "map recall of top 5 velocity-graph targets, k=15",
+      "interpretation": "Fraction of deterministic scVelo velocity targets recovered in displayed map neighborhoods.",
+      "source_recall": 0.0928,
+      "loss": 0.0227,
+      "n_cells_with_targets": 3696.0
+    },
+    "local_recall_loss": {
+      "value": 0.7428,
+      "metric": "1 - source-to-map kNN recall",
+      "interpretation": "Higher values indicate local witness loss."
+    }
+  },
+  "calibration": [
+    {
+      "witness": "boundary_crossing",
+      "method": "global_permutation",
+      "n_resamples": 1000,
+      "source_observed": 0.112,
+      "map_observed": 0.109,
+      "source_p": 1.0,
+      "map_p": 1.0,
+      "null_mean": {
+        "source": 0.206,
+        "map": 0.206
+      },
+      "null_interval_95": {
+        "source": [
+          0.202,
+          0.211
+        ],
+        "map": [
+          0.202,
+          0.21
+        ]
+      },
+      "source_null_mean": 0.206,
+      "map_null_mean": 0.206,
+      "source_null_interval_95": [
+        0.202,
+        0.211
+      ],
+      "map_null_interval_95": [
+        0.202,
+        0.21
+      ],
+      "seed": 20261412,
+      "interpretation": "Right-tail empirical calibration of retained source/map trajectory continuity."
+    },
+    {
+      "witness": "boundary_crossing",
+      "method": "within_stage_permutation",
+      "n_resamples": 1000,
+      "source_observed": 0.112,
+      "map_observed": 0.109,
+      "source_p": 1.0,
+      "map_p": 1.0,
+      "null_mean": {
+        "source": 0.235,
+        "map": 0.236
+      },
+      "null_interval_95": {
+        "source": [
+          0.232,
+          0.239
+        ],
+        "map": [
+          0.233,
+          0.239
+        ]
+      },
+      "source_null_mean": 0.235,
+      "map_null_mean": 0.236,
+      "source_null_interval_95": [
+        0.232,
+        0.239
+      ],
+      "map_null_interval_95": [
+        0.233,
+        0.239
+      ],
+      "seed": 20261413,
+      "interpretation": "Right-tail empirical calibration of retained source/map trajectory continuity."
+    },
+    {
+      "witness": "dpt_continuity",
+      "method": "global_permutation",
+      "n_resamples": 1000,
+      "source_observed": 0.983,
+      "map_observed": 0.985,
+      "source_p": 0.001,
+      "map_p": 0.001,
+      "null_mean": {
+        "source": 0.597,
+        "map": 0.597
+      },
+      "null_interval_95": {
+        "source": [
+          0.593,
+          0.6
+        ],
+        "map": [
+          0.594,
+          0.601
+        ]
+      },
+      "source_null_mean": 0.597,
+      "map_null_mean": 0.597,
+      "source_null_interval_95": [
+        0.593,
+        0.6
+      ],
+      "map_null_interval_95": [
+        0.594,
+        0.601
+      ],
+      "seed": 20261414,
+      "interpretation": "Right-tail empirical calibration of retained source/map trajectory continuity."
+    },
+    {
+      "witness": "dpt_continuity",
+      "method": "within_stage_permutation",
+      "n_resamples": 1000,
+      "source_observed": 0.983,
+      "map_observed": 0.985,
+      "source_p": 0.001,
+      "map_p": 0.001,
+      "null_mean": {
+        "source": 0.931,
+        "map": 0.934
+      },
+      "null_interval_95": {
+        "source": [
+          0.931,
+          0.932
+        ],
+        "map": [
+          0.933,
+          0.934
+        ]
+      },
+      "source_null_mean": 0.931,
+      "map_null_mean": 0.934,
+      "source_null_interval_95": [
+        0.931,
+        0.932
+      ],
+      "map_null_interval_95": [
+        0.933,
+        0.934
+      ],
+      "seed": 20261415,
+      "interpretation": "Right-tail empirical calibration of retained source/map trajectory continuity."
+    },
+    {
+      "witness": "velocity_time_continuity",
+      "method": "global_permutation",
+      "n_resamples": 1000,
+      "source_observed": 0.99,
+      "map_observed": 0.99,
+      "source_p": 0.001,
+      "map_p": 0.001,
+      "null_mean": {
+        "source": 0.62,
+        "map": 0.62
+      },
+      "null_interval_95": {
+        "source": [
+          0.62,
+          0.63
+        ],
+        "map": [
+          0.62,
+          0.62
+        ]
+      },
+      "source_null_mean": 0.62,
+      "map_null_mean": 0.62,
+      "source_null_interval_95": [
+        0.62,
+        0.63
+      ],
+      "map_null_interval_95": [
+        0.62,
+        0.62
+      ],
+      "seed": 20261416,
+      "interpretation": "Right-tail empirical calibration of retained source/map trajectory continuity."
+    },
+    {
+      "witness": "velocity_time_continuity",
+      "method": "within_stage_permutation",
+      "n_resamples": 1000,
+      "source_observed": 0.99,
+      "map_observed": 0.99,
+      "source_p": 0.001,
+      "map_p": 0.001,
+      "null_mean": {
+        "source": 0.92,
+        "map": 0.92
+      },
+      "null_interval_95": {
+        "source": [
+          0.91,
+          0.92
+        ],
+        "map": [
+          0.92,
+          0.92
+        ]
+      },
+      "source_null_mean": 0.92,
+      "map_null_mean": 0.92,
+      "source_null_interval_95": [
+        0.91,
+        0.92
+      ],
+      "map_null_interval_95": [
+        0.92,
+        0.92
+      ],
+      "seed": 20261417,
+      "interpretation": "Right-tail empirical calibration of retained source/map trajectory continuity."
+    }
+  ],
+  "decision": {
+    "status": "qualified",
+    "rationale": "Trajectory-level continuity witnesses are retained, but exact local-neighborhood recovery is weak.",
+    "visual_claim_triggered": true,
+    "label_null_screen_status": "pilot_only",
+    "claim_decision_status": "qualified",
+    "trajectory_witness_decision_status": "retained_above_null",
+    "exact_locality_decision_status": "weak",
+    "decision_reason": "Trajectory-level continuity witnesses are retained, but exact local-neighborhood recovery is weak.",
+    "scope_note": "trajectory continuity retained; exact locality weak"
+  },
+  "normalized_fields": {
+    "dataset": "scvelo_pancreas",
+    "claim_family": "trajectory_continuity",
+    "claim_text": "developmental continuity in the scVelo pancreas map",
+    "reference_representation": "30D PCA plus deterministic scVelo velocity graph",
+    "map_representation": "precomputed scVelo pancreas UMAP",
+    "source_witness_set": "adjacent fate-boundary crossing, diffusion-pseudotime continuity and deterministic velocity targets",
+    "map_decoded_witness_set": "map-space adjacent fate-boundary crossing, map-decoded pseudotime continuity and map recovery of velocity targets",
+    "source_support": 0.1119,
+    "map_support": 0.1092,
+    "local_recall_loss": 0.7428,
+    "label_null_p": 0.001,
+    "label_null_q": null,
+    "visual_claim_triggered": true,
+    "unsupported_screen_flag": false,
+    "claim_decision_status": "qualified",
+    "decision_reason": "Trajectory-level continuity witnesses are retained, but exact local-neighborhood recovery is weak.",
+    "scope_note": "trajectory continuity retained; exact locality weak"
+  },
+  "limitations": [
+    "This audit uses an existing processed scVelo object, not a complete reanalysis from raw reads.",
+    "The velocity witness uses deterministic scVelo velocities from cached spliced/unspliced layers; it is stronger than processed-PCA pseudotime alone but still not a full dynamical-model or lineage-validation analysis.",
+    "The result qualifies the visual continuity claim; it should not be reported as a calibrated false-discovery call."
+  ]
+}

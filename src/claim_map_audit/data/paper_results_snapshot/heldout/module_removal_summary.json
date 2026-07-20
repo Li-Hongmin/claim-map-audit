@@ -1,0 +1,45 @@
+{
+  "analysis_type": "transparent post-hoc module removal on the locked held-out records",
+  "artifact": "heldout_rule_ablation",
+  "input": "outputs/rule_validation/label_knn_rule_validation_records.csv",
+  "interpretation": {
+    "map_label_evidence_only": "endorses any triggered displayed label pattern and removes source support plus exact locality",
+    "without_visual_trigger": "forces all records through the decision body and therefore converts no-cue cases to abstentions"
+  },
+  "n_records": 150,
+  "variants": [
+    {
+      "correct": 142,
+      "exact_expected_status_agreement": 0.9466666666666667,
+      "false_support": 0,
+      "n": 150,
+      "not_triggered": 42,
+      "supported": 50,
+      "uncertain": 8,
+      "unsupported": 50,
+      "variant": "full_locked_rule"
+    },
+    {
+      "correct": 100,
+      "exact_expected_status_agreement": 0.6666666666666666,
+      "false_support": 0,
+      "n": 150,
+      "not_triggered": 0,
+      "supported": 50,
+      "uncertain": 50,
+      "unsupported": 50,
+      "variant": "without_visual_trigger"
+    },
+    {
+      "correct": 92,
+      "exact_expected_status_agreement": 0.6133333333333333,
+      "false_support": 58,
+      "n": 150,
+      "not_triggered": 42,
+      "supported": 108,
+      "uncertain": 0,
+      "unsupported": 0,
+      "variant": "map_label_evidence_only"
+    }
+  ]
+}

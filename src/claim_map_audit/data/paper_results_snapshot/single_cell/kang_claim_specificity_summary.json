@@ -1,0 +1,33 @@
+{
+  "artifact": "kang_claim_specificity_case_study",
+  "created_utc": "2026-07-15T00:00:00Z",
+  "status": "real_claim_specific_unsupported_case",
+  "dataset": "kang_ifnb_pbmc",
+  "excluded_from_current_decision": "TriMap results are not used in this artifact.",
+  "parameters": {
+    "kang_max_cells": 5000,
+    "knn_k": 15,
+    "sensitivity_k_values": [
+      10,
+      15,
+      30
+    ],
+    "n_permutations": 1000,
+    "base_seed": 20261101
+  },
+  "selected_metrics": {
+    "raw_celltype_source_purity": 0.92588,
+    "raw_pca2_celltype_map_purity": 0.594133,
+    "raw_pca2_celltype_support_drop": 0.331747,
+    "raw_pca2_condition_map_purity": 0.977627,
+    "raw_pca2_local_recall_loss": 0.93796,
+    "raw_umap_celltype_map_purity": 0.93372,
+    "adjusted_celltype_map_purity": 0.930893
+  },
+  "outputs": {
+    "figure_pdf": "semantic_fidelity_paper/outputs/real_case_study_screen/kang_claim_specificity/figure_6_kang_claim_specificity_case_study.pdf",
+    "metrics_csv": "semantic_fidelity_paper/outputs/real_case_study_screen/kang_claim_specificity/kang_claim_specificity_metrics.csv",
+    "sensitivity_csv": "semantic_fidelity_paper/outputs/real_case_study_screen/kang_claim_specificity/kang_claim_specificity_k_sensitivity.csv",
+    "certificate": "semantic_fidelity_paper/outputs/real_case_study_screen/kang_claim_specificity/certificates/real-kang-raw-pca-celltype-claim-unsupported.json"
+  }
+}

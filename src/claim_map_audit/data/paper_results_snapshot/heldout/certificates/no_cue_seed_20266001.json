@@ -1,0 +1,190 @@
+{
+  "calibration": [
+    {
+      "interpretation": "The same shuffled labels are evaluated on fixed source and map neighborhoods; p-values are scoped to this one claim.",
+      "map_null_interval_95": [
+        0.3,
+        0.361111
+      ],
+      "map_null_mean": 0.32679,
+      "map_observed": 0.345139,
+      "map_p": 0.116,
+      "method": "matched_label_permutation_single_claim",
+      "n_resamples": 499,
+      "null_interval_95": {
+        "map": [
+          0.3,
+          0.361111
+        ],
+        "map_minus_source": [
+          -0.036806,
+          0.033403
+        ],
+        "source": [
+          0.302083,
+          0.356944
+        ]
+      },
+      "null_mean": {
+        "map": 0.32679,
+        "map_minus_source": -0.000612,
+        "map_minus_source_p": 0.41,
+        "source": 0.327402
+      },
+      "seed": 20966001,
+      "source_null_interval_95": [
+        0.302083,
+        0.356944
+      ],
+      "source_null_mean": 0.327402,
+      "source_observed": 0.340278,
+      "source_p": 0.218,
+      "witness": "same-label kNN purity and map-minus-source purity gap"
+    }
+  ],
+  "certificate_id": "claim-map-audit-2a16e2600fdcd8e528b7",
+  "claim_family": "cluster",
+  "claim_statement": "The displayed label islands represent source-supported clusters.",
+  "created_utc": "2026-07-14T00:00:00Z",
+  "data": {
+    "expected_status": "not_triggered",
+    "labels": {
+      "definition": "categorical labels supplied with the input",
+      "name": "label"
+    },
+    "n_features": 6,
+    "n_observations": 120,
+    "source": "provided source.csv",
+    "validation_scenario": "null_labels_no_cue"
+  },
+  "decision": {
+    "expected_status": "not_triggered",
+    "matches_expected_status": true,
+    "multiplicity_scope": "single_claim_no_bh_adjustment",
+    "rationale": "The map does not trigger the prespecified label-structure claim rule.",
+    "rule_id": "label-knn-single-claim-v1",
+    "status": "not_triggered",
+    "visual_claim_triggered": false
+  },
+  "limitations": [
+    "This public implementation covers label-structured cluster or separation claims only.",
+    "It does not run UMAP, t-SNE, PaCMAP, PHATE, scVelo or AnnData workflows.",
+    "A standalone certificate uses unadjusted matched-permutation p-values; callers auditing a family of claims must define and apply their own multiplicity correction.",
+    "The specification hash records the selected representation, witnesses and rule but does not prove that they were chosen before inspecting the map unless predeclared is true."
+  ],
+  "normalized_fields": {
+    "claim_decision_status": "not_triggered",
+    "claim_family": "cluster",
+    "claim_text": "The displayed label islands represent source-supported clusters.",
+    "dataset": "null_labels_no_cue",
+    "decision_reason": "The map does not trigger the prespecified label-structure claim rule.",
+    "label_null_p": 0.116,
+    "label_null_q": null,
+    "local_recall_loss": 0.695139,
+    "map_decoded_witness_set": "same-label 12-nearest-neighbor purity in map space",
+    "map_representation": "prespecified validation map",
+    "map_support": 0.345139,
+    "reference_representation": "independently generated source features",
+    "scope_note": "label-neighborhood audit for one prespecified claim; p-values are not a multi-certificate false-discovery guarantee",
+    "source_support": 0.340278,
+    "source_witness_set": "same-label 12-nearest-neighbor purity in source space (euclidean distance)",
+    "unsupported_screen_flag": false,
+    "visual_claim_triggered": false
+  },
+  "project": "label-knn-held-out-generator-validation-v1",
+  "representations": {
+    "map_space": {
+      "distance": "Euclidean",
+      "generator": "null_labels_no_cue",
+      "name": "prespecified validation map"
+    },
+    "source_space": {
+      "distance": "Euclidean",
+      "name": "independently generated source features"
+    }
+  },
+  "reproducibility": {
+    "base_seed": 20966001,
+    "data_generation_seed": 20266001,
+    "deterministic_variables": {
+      "k": 12,
+      "tie_breaking": "smallest row index"
+    },
+    "random_variables": {
+      "n_permutations": 499
+    },
+    "rng_policy": {
+      "permutation_test": "Python random.Random with fixed seed"
+    },
+    "seed_manifest": "label_knn_rule_validation_protocol.json",
+    "validation_protocol_sha256": "d46c7e9cc87dc9ada45a476372cf3109aafea62b13bddc4d549c3b7d2059e627"
+  },
+  "schema_version": "0.2.0",
+  "scores": {
+    "intrinsic_ceiling": {
+      "interpretation": "the lightweight audit does not estimate a two-dimensional ceiling",
+      "metric": "not evaluated",
+      "value": null
+    },
+    "map_support": {
+      "interpretation": "higher values indicate map-space visual support",
+      "metric": "map same-label kNN purity",
+      "value": 0.345139
+    },
+    "null_calibration": {
+      "interpretation": "no BH adjustment is applied to a standalone certificate",
+      "metric": "single-claim matched label-permutation p-value",
+      "value": 0.116
+    },
+    "precision": {
+      "interpretation": "claim-level precision is not inferred from label purity",
+      "metric": "not evaluated",
+      "value": null
+    },
+    "recall": {
+      "interpretation": "fraction of source-space neighbors recovered in the map",
+      "metric": "exact source-to-map kNN recall",
+      "value": 0.304861
+    },
+    "source_support": {
+      "interpretation": "higher values indicate source-space support",
+      "metric": "source same-label kNN purity",
+      "value": 0.340278
+    },
+    "stability": {
+      "interpretation": "the lightweight audit does not run embedding stability checks",
+      "metric": "not evaluated",
+      "value": null
+    }
+  },
+  "specification": {
+    "input_hashes": {
+      "labels_sha256": "ac35de5ceb33fb9291df0a5138b5df5b8fdd2727f2cf55adb61f80c8cdb5f718",
+      "map_sha256": "17725224df9e99e199e271431d4582cc7736e09a5d40f857b89cdad15c19c591",
+      "source_sha256": "56de81d23763c8ab736967ceba91ccd822348f3197898c21594d898fbc5e3661"
+    },
+    "predeclared": true,
+    "rule": {
+      "claim_family": "cluster",
+      "k": 12,
+      "map_representation": "prespecified validation map",
+      "map_witness": "same-label 12-nearest-neighbor purity in map space",
+      "maximum_supported_local_recall_loss": 0.35,
+      "minimum_enrichment_gap": 0.1,
+      "multiplicity_scope": "single_claim_no_bh_adjustment",
+      "permutation_alpha": 0.1,
+      "rule_id": "label-knn-single-claim-v1",
+      "source_distance": "euclidean",
+      "source_representation": "independently generated source features",
+      "source_witness": "same-label 12-nearest-neighbor purity in source space (euclidean distance)",
+      "trigger": "map_p <= alpha or map_purity - label_null_purity >= minimum_enrichment_gap"
+    },
+    "specification_id": "sha256:ad740212fcb54cc7e1ac4502fd6fdde7e6895a84e2cafb586bf691183b3122a5"
+  },
+  "visual_cue": "prespecified label-neighborhood claim screen",
+  "witnesses": {
+    "map_witness": "same-label 12-nearest-neighbor purity in map space",
+    "source_witness": "same-label 12-nearest-neighbor purity in source space (euclidean distance)",
+    "support_rule": "single-claim matched-permutation rule plus exact source-to-map kNN recall"
+  }
+}

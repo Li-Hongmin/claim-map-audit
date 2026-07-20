@@ -1,0 +1,143 @@
+{
+  "schema_version": "0.2.0",
+  "certificate_id": "real-kang-raw-pca-celltype-claim-unsupported",
+  "created_utc": "2026-07-15T00:00:00Z",
+  "project": "semantic-fidelity-real-case-study-screen",
+  "claim_family": "cluster",
+  "claim_statement": "The raw two-dimensional PCA display faithfully reports PBMC cell-type structure.",
+  "visual_cue": "A raw 2D PCA display of Kang IFN-beta PBMCs colored by condition and cell type.",
+  "data": {
+    "source": "Kang et al. IFN-beta PBMC AnnData object distributed for perturbation-response tutorials.",
+    "n_observations": 5000,
+    "n_features": 5000,
+    "labels": {
+      "name": "condition_and_cell_type",
+      "definition": "Condition labels are control versus stimulated; cell-type labels are curated PBMC annotations."
+    }
+  },
+  "representations": {
+    "source_space": {
+      "name": "30-component raw log-normalized PCA",
+      "distance": "Euclidean on first 30 PCA coordinates"
+    },
+    "map_space": {
+      "name": "raw two-dimensional PCA display",
+      "generator": "sklearn PCA first two components",
+      "distance": "Euclidean"
+    }
+  },
+  "reproducibility": {
+    "seed_manifest": "reproducibility/seed_manifest.json",
+    "base_seed": 20261101,
+    "derived_seeds": {
+      "subsample": 20261502,
+      "raw_pca": 20261503,
+      "adjusted_pca": 20261504,
+      "adjusted_umap": 20261506,
+      "celltype_permutations": 20261704,
+      "condition_permutations": 20261705
+    },
+    "rng_policy": {
+      "numpy_rng": "numpy.random.default_rng"
+    },
+    "random_variables": {
+      "subsample": "stratified sample over condition and cell type",
+      "adjusted_umap": "UMAP stochastic optimization seed from the pilot preparation function",
+      "label_permutations": "matched permutations of condition or cell-type labels"
+    },
+    "deterministic_variables": {
+      "knn_k": 15,
+      "max_cells": 5000,
+      "raw_pca2": "first two raw PCA components"
+    },
+    "generator_command": "uv run python semantic_fidelity_paper/scripts/generate_kang_claim_specificity_case_study.py"
+  },
+  "witnesses": {
+    "source_witness": "Cell-type kNN enrichment in the 30D raw PCA source representation.",
+    "map_witness": "Cell-type kNN enrichment decoded from the raw 2D PCA display.",
+    "support_rule": "A cell-type map claim is unsupported when source cell-type purity is high but map-decoded purity drops by at least 0.15 and local recall is weak."
+  },
+  "scores": {
+    "source_support": {
+      "value": 0.92588,
+      "metric": "source cell-type kNN purity, k=15",
+      "interpretation": "Cell-type support in 30D raw PCA space."
+    },
+    "map_support": {
+      "value": 0.594133,
+      "metric": "map cell-type kNN purity, k=15",
+      "interpretation": "Cell-type support decoded from raw 2D PCA."
+    },
+    "precision": {
+      "value": null,
+      "metric": "claim-level precision",
+      "interpretation": "Not yet implemented for this real case certificate."
+    },
+    "recall": {
+      "value": 0.06204,
+      "metric": "raw source-to-PCA2 kNN recall, k=15",
+      "interpretation": "Local-neighborhood recall for the raw 2D PCA display."
+    },
+    "null_calibration": {
+      "value": 0.000999,
+      "metric": "matched permutation p-value for raw PCA2 map cell-type purity",
+      "interpretation": "Label-null calibration shows whether the residual map purity exceeds random label mixing, but the decision is based on source-to-map support loss.",
+      "n_permutations": 1000,
+      "celltype_source_p": 0.000999,
+      "condition_map_p": 0.000999
+    },
+    "stability": {
+      "value": "not_applicable",
+      "metric": "deterministic raw PCA2 display",
+      "interpretation": "The 2D PCA display is deterministic after the fixed stratified subset and PCA seed."
+    },
+    "intrinsic_ceiling": {
+      "value": "not_available",
+      "metric": "cell-type structure ceiling",
+      "interpretation": "No claim-family intrinsic ceiling is available for this real case."
+    },
+    "condition_context": {
+      "value": 0.977627,
+      "metric": "raw PCA2 condition kNN purity, k=15",
+      "interpretation": "The same display strongly supports the condition claim."
+    },
+    "support_drop": {
+      "value": 0.331747,
+      "metric": "source minus map cell-type kNN purity",
+      "interpretation": "Large positive values indicate cell-type witness loss in the display."
+    }
+  },
+  "decision": {
+    "status": "unsupported",
+    "rationale": "The raw 2D PCA display retains strong condition structure but loses source-supported cell-type neighborhood witnesses.",
+    "visual_claim_triggered": true,
+    "label_null_screen_status": "pilot_only",
+    "claim_decision_status": "unsupported",
+    "decision_reason": "Cell-type kNN purity drops from the raw source representation to the raw 2D PCA map by more than the prototype support-loss threshold.",
+    "scope_note": "map-specific; not a general PCA or PBMC biology failure"
+  },
+  "normalized_fields": {
+    "dataset": "kang_ifnb_pbmc",
+    "claim_family": "cluster",
+    "claim_text": "cell-type structure in the raw Kang two-dimensional PCA map",
+    "reference_representation": "30D raw PCA source representation",
+    "map_representation": "raw two-dimensional PCA display",
+    "source_witness_set": "cell-type kNN enrichment in 30D raw PCA",
+    "map_decoded_witness_set": "cell-type kNN enrichment decoded from raw two-dimensional PCA",
+    "source_support": 0.92588,
+    "map_support": 0.594133,
+    "local_recall_loss": 0.93796,
+    "label_null_p": 0.000999,
+    "label_null_q": null,
+    "visual_claim_triggered": true,
+    "unsupported_screen_flag": true,
+    "claim_decision_status": "unsupported",
+    "decision_reason": "Cell-type kNN purity drops from the raw source representation to the raw 2D PCA map by more than the prototype support-loss threshold.",
+    "scope_note": "map-specific; not a general PCA or PBMC biology failure"
+  },
+  "limitations": [
+    "This case qualifies a map-specific cell-type interpretation and does not dispute the IFN-beta perturbation biology.",
+    "The unsupported call is for a raw 2D PCA display; raw UMAP and the condition-centered-control UMAP should not inherit this decision.",
+    "The condition-centered control representation is a nuisance-removal sensitivity control rather than a general integration method."
+  ]
+}

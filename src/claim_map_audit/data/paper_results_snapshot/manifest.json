@@ -1,0 +1,147 @@
+{
+  "created_utc": "2026-07-20T00:00:00Z",
+  "exclusions": [
+    "third-party raw molecular and biological data",
+    "large matrices and embedding caches",
+    "journal submission records",
+    "internal review material"
+  ],
+  "files": [
+    {
+      "bytes": 3041,
+      "path": "controlled/continuous_gradient_summary.json",
+      "role": "Controlled gradient source/map diagnostics used in Figure 2b.",
+      "sha256": "4eb1709909e536f9867382be245b48c98b969f83bba1f36f12c5fd6d8c7f6072",
+      "source_artifact": "semantic_fidelity_paper/outputs/continuous_gradient_separation/continuous_gradient_separation_n480_d8_summary.json"
+    },
+    {
+      "bytes": 6051,
+      "path": "controlled/null_cloud_summary.json",
+      "role": "Controlled null-cloud source/map diagnostics used in Figure 2a.",
+      "sha256": "2732747ea60a74d5d032f00c28a0e838b866f9a61599bbfa295055e6cd8ac8c5",
+      "source_artifact": "semantic_fidelity_paper/outputs/null_cloud_clusters/null_cloud_clusters_n480_d8_summary.json"
+    },
+    {
+      "bytes": 7344,
+      "path": "heldout/certificates/label_constructed_seed_20265001.json",
+      "role": "Registered label-constructed exemplar certificate.",
+      "sha256": "31415437ad8f00fc4d4285981cd404e7652cadad4858e9d81f4244a38a4a76dd",
+      "source_artifact": "semantic_fidelity_paper/outputs/rule_validation/certificates/rule-validation-label_constructed_islands-seed-20265001.json"
+    },
+    {
+      "bytes": 7213,
+      "path": "heldout/certificates/no_cue_seed_20266001.json",
+      "role": "Registered no-cue exemplar certificate.",
+      "sha256": "0f14cdbcda4f5144ab6bd8a575e4312851781b1201f59465769e079e1dc7a986",
+      "source_artifact": "semantic_fidelity_paper/outputs/rule_validation/certificates/rule-validation-null_labels_no_cue-seed-20266001.json"
+    },
+    {
+      "bytes": 7393,
+      "path": "heldout/certificates/source_preserving_seed_20264017.json",
+      "role": "Registered source-preserving exemplar certificate.",
+      "sha256": "2e9bdc7271213bdea0e5a5eaa2cba18055b3f8d9d2a84064622f91d271861c9e",
+      "source_artifact": "semantic_fidelity_paper/outputs/rule_validation/certificates/rule-validation-source_preserving_clusters-seed-20264017.json"
+    },
+    {
+      "bytes": 26910,
+      "path": "heldout/label_knn_records.csv",
+      "role": "All 150 prespecified held-out record-level outcomes.",
+      "sha256": "bb3bb698abb4f11abef0be73e58edbdbce646f9951ee3566687681e002824b81",
+      "source_artifact": "semantic_fidelity_paper/outputs/rule_validation/label_knn_rule_validation_records.csv"
+    },
+    {
+      "bytes": 1858,
+      "path": "heldout/label_knn_summary.json",
+      "role": "Held-out scenario and overall agreement summary.",
+      "sha256": "208ffae295863d6b8e96c553b74849f9909d94ced97e77e8015b41b9ee29a149",
+      "source_artifact": "semantic_fidelity_paper/outputs/rule_validation/label_knn_rule_validation_summary.json"
+    },
+    {
+      "bytes": 1356,
+      "path": "heldout/module_removal_summary.json",
+      "role": "Post-hoc rule-module removal summary.",
+      "sha256": "865631dd3a17473678db4e1b0b32e9d7ed29fb3a87c43f7fa491c2f7ca0ae844",
+      "source_artifact": "semantic_fidelity_paper/outputs/heldout_rule_ablation/heldout_rule_ablation_summary.json"
+    },
+    {
+      "bytes": 670,
+      "path": "molecular/molecular_k_sensitivity.csv",
+      "role": "Molecular neighbourhood-size sensitivity values.",
+      "sha256": "fda0a8fa9a8ddecbd70eacb20e6c8fb7646d1e1d3d972499e8debc504cc8e932",
+      "source_artifact": "semantic_fidelity_paper/outputs/molecular_scaffold_audit/molecular_scaffold_k_sensitivity.csv"
+    },
+    {
+      "bytes": 7682,
+      "path": "molecular/molecular_scaffold_certificate.json",
+      "role": "Primary molecular certificate generated through the reusable interface.",
+      "sha256": "e27dbc954c438b292bd5a3c8b200d1dc3a05f29f671c5e71f31208d5a8a7d020",
+      "source_artifact": "semantic_fidelity_paper/outputs/molecular_scaffold_audit/molecular_scaffold_claim_certificate.json"
+    },
+    {
+      "bytes": 7143,
+      "path": "molecular/molecular_scaffold_summary.json",
+      "role": "Derived molecular scaffold audit summary.",
+      "sha256": "27a0cdc3d5aa54667e93a26d5fd505d780513aac95d78d8b51e582c9e3016d7d",
+      "source_artifact": "semantic_fidelity_paper/outputs/molecular_scaffold_audit/molecular_scaffold_audit_summary.json"
+    },
+    {
+      "bytes": 617,
+      "path": "molecular/molecular_seed_runs.csv",
+      "role": "Three prespecified molecular map seeds.",
+      "sha256": "c51d235ec378e5d5dcb942685a9d9ec147d47082adfdad0265195895eef09b56",
+      "source_artifact": "semantic_fidelity_paper/outputs/molecular_scaffold_audit/molecular_scaffold_seed_runs.csv"
+    },
+    {
+      "bytes": 6337,
+      "path": "single_cell/kang_celltype_certificate.json",
+      "role": "Kang cell-type claim certificate for the PCA2 display.",
+      "sha256": "e4a2c416a918a8807448b232a7aa6e82ec2c20955aadbe6c6295d9ea310fd31c",
+      "source_artifact": "semantic_fidelity_paper/outputs/real_case_study_screen/kang_claim_specificity/certificates/real-kang-raw-pca-celltype-claim-unsupported.json"
+    },
+    {
+      "bytes": 1405,
+      "path": "single_cell/kang_claim_specificity_summary.json",
+      "role": "Derived Kang condition/cell-type claim-specific metrics.",
+      "sha256": "fd0dca6b8aa9e519132a35d40660c28061169621825380c96316a47c6c13a927",
+      "source_artifact": "semantic_fidelity_paper/outputs/real_case_study_screen/kang_claim_specificity/kang_claim_specificity_case_study_summary.json"
+    },
+    {
+      "bytes": 13859,
+      "path": "single_cell/pancreas_certificate.json",
+      "role": "Pancreas claim-specific certificate.",
+      "sha256": "1cee1f4dc5e8b86502d7dda0cacbedb0ea9ba64ac01f74dca8e4491ca918d6f7",
+      "source_artifact": "semantic_fidelity_paper/outputs/real_biology_audits/certificates/real-pancreas-continuity-pilot.json"
+    },
+    {
+      "bytes": 4105,
+      "path": "single_cell/pancreas_kang_pilot_summary.json",
+      "role": "Derived pancreas continuity and Kang reference-representation metrics.",
+      "sha256": "fd6103c07d1c09612df8f7128f2014c86e55750271df5b857f07a6a4f88494f3",
+      "source_artifact": "semantic_fidelity_paper/outputs/real_biology_audits/real_biology_audit_pilot_summary.json"
+    },
+    {
+      "bytes": 6209,
+      "path": "single_cell/pbmc3k_certificate.json",
+      "role": "PBMC3k label-neighbourhood certificate.",
+      "sha256": "eb4d58bcd3ed3d4b2110fc8cd27fd6310ca96cab2b1b2b76abbb40b001051d15",
+      "source_artifact": "semantic_fidelity_paper/outputs/real_case_study_screen/pbmc_positive_control/certificates/real-pbmc3k-celltype-cluster-supported.json"
+    },
+    {
+      "bytes": 2391,
+      "path": "single_cell/pbmc3k_positive_control_summary.json",
+      "role": "Derived PBMC3k positive-control metrics.",
+      "sha256": "9cf0557f6ff42095ff8b4407c5bea2eb42f4d61116bfcf1181ac20ba9c525b7e",
+      "source_artifact": "semantic_fidelity_paper/outputs/real_case_study_screen/pbmc_positive_control/pbmc_positive_control_summary.json"
+    },
+    {
+      "bytes": 3420,
+      "path": "theory/simplex_hub_summary.json",
+      "role": "Frozen 18-leaf simplex-hub construction and 7/19 recovery result.",
+      "sha256": "1a9394127dfa4a59608cf7c9f12bd834a895385d2a757a70554858a37de7d5f5",
+      "source_artifact": "semantic_fidelity_paper/outputs/simplex_hub/simplex_hub_n18_summary.json"
+    }
+  ],
+  "paper": "Claim-level audit certificates for two-dimensional scientific maps",
+  "scope": "Compact derived records for fast verification of reported intermediate results; not a replacement for the full reviewer reproduction archive.",
+  "snapshot_version": "1.0.0"
+}

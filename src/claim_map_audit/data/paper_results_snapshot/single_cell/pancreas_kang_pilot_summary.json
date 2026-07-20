@@ -1,0 +1,99 @@
+{
+  "artifact": "real_biology_audit_pilot",
+  "created_utc": "2026-07-09T13:40:10Z",
+  "status": "real_data_audit",
+  "datasets": [
+    "scvelo_pancreas",
+    "kang_ifnb_pbmc"
+  ],
+  "parameters": {
+    "knn_k": 15,
+    "kang_max_cells": 5000,
+    "n_permutations": 1000,
+    "base_seed": 20261101
+  },
+  "reproducibility": {
+    "artifact": "real_biology_audit_pilot",
+    "seed_manifest": "reproducibility/seed_manifest.json",
+    "base_seed": 20261101,
+    "derived_seeds": {
+      "pancreas_label_permutations": 20261402,
+      "pancreas_source_witness_projection": 20261403,
+      "pancreas_witness_edge_subsample": 20261404,
+      "pancreas_boundary_global_permutations": 20261412,
+      "pancreas_boundary_within_stage_permutations": 20261413,
+      "pancreas_dpt_global_permutations": 20261414,
+      "pancreas_dpt_within_stage_permutations": 20261415,
+      "pancreas_velocity_time_global_permutations": 20261416,
+      "pancreas_velocity_time_within_stage_permutations": 20261417,
+      "kang_stratified_subsample": 20261502,
+      "kang_raw_pca": 20261503,
+      "kang_adjusted_pca": 20261504,
+      "kang_raw_umap": 20261505,
+      "kang_adjusted_umap": 20261506,
+      "kang_condition_permutations": 20261602,
+      "kang_celltype_permutations": 20261603
+    }
+  },
+  "main_takeaway": "Real biological map audits can qualify visual interpretations: pancreas boundary, diffusion-pseudotime and deterministic-velocity witnesses show low additional map loss while exact source-neighborhood recall remains weak, and Kang PBMC illustrates claim support relative to named reference representations.",
+  "metrics": [
+    {
+      "dataset": "scvelo_pancreas",
+      "claim": "trajectory_continuity",
+      "n_cells": 3696.0,
+      "source_boundary_crossing": 0.1119,
+      "map_boundary_crossing": 0.1092,
+      "continuity_loss": 0.0027,
+      "source_pseudotime_continuity": 0.9834,
+      "map_pseudotime_continuity": 0.9845,
+      "source_pseudotime_neighbor_delta": 0.0166,
+      "map_pseudotime_neighbor_delta": 0.0155,
+      "pseudotime_continuity_loss": 0.0,
+      "pseudotime_root_cell_index": 2469.0,
+      "source_velocity_pseudotime_continuity": 0.9871,
+      "map_velocity_pseudotime_continuity": 0.9893,
+      "source_velocity_pseudotime_neighbor_delta": 0.0129,
+      "map_velocity_pseudotime_neighbor_delta": 0.0107,
+      "velocity_pseudotime_continuity_loss": 0.0,
+      "velocity_target_source_recall": 0.0928,
+      "velocity_target_map_recall": 0.0701,
+      "velocity_target_recall_loss": 0.0227,
+      "broad_witnesses_calibrated": "true",
+      "velocity_target_cells": 3696.0,
+      "velocity_top_targets_per_cell": 5.0,
+      "velocity_n_genes_after_filter": 7197.0,
+      "knn_recall": 0.2572,
+      "local_recall_loss": 0.7428,
+      "source_knn_purity": 0.8612,
+      "map_knn_purity": 0.8701,
+      "decision_status": "qualified",
+      "decision_spectrum_status": "qualified",
+      "trajectory_witness_decision_status": "retained_above_null",
+      "exact_locality_decision_status": "weak"
+    },
+    {
+      "dataset": "kang_ifnb_pbmc",
+      "claim": "reference_representation",
+      "n_cells": 5000.0,
+      "raw_condition_source_purity": 0.946867,
+      "raw_condition_map_purity": 0.960213,
+      "raw_condition_enrichment_gap": 0.013347,
+      "raw_condition_source_p": 0.000999,
+      "raw_condition_map_p": 0.000999,
+      "raw_local_recall_loss": 0.806427,
+      "adjusted_celltype_source_purity": 0.925787,
+      "adjusted_celltype_map_purity": 0.930893,
+      "adjusted_celltype_source_p": 0.000999,
+      "adjusted_celltype_map_p": 0.000999,
+      "adjusted_local_recall_loss": 0.82372,
+      "raw_celltype_map_purity": 0.93372,
+      "adjusted_condition_map_purity": 0.883867,
+      "decision_status": "supported"
+    }
+  ],
+  "outputs": {
+    "figure_pdf": "semantic_fidelity_paper/outputs/real_biology_audits/figure_5_real_biology_audit_pilot.pdf",
+    "metrics_csv": "semantic_fidelity_paper/outputs/real_biology_audits/real_biology_audit_pilot_metrics.csv",
+    "certificates": "semantic_fidelity_paper/outputs/real_biology_audits/certificates"
+  }
+}

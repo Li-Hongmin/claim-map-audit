@@ -1,0 +1,53 @@
+{
+  "artifact": "pbmc_positive_control_case_study",
+  "created_utc": "2026-07-15T00:00:00Z",
+  "status": "real_supported_positive_control",
+  "dataset": "scanpy_pbmc3k_processed",
+  "excluded_from_current_decision": "TriMap is not used in this positive-control artifact.",
+  "parameters": {
+    "knn_k": 15,
+    "sensitivity_k_values": [
+      10,
+      15,
+      30,
+      100,
+      200
+    ],
+    "n_permutations": 1000,
+    "base_seed": 20261801
+  },
+  "selected_metrics": {
+    "source_celltype_purity": 0.918019,
+    "map_celltype_purity": 0.955673,
+    "map_minus_source_enrichment": 0.037655,
+    "map_purity_p": 0.000999,
+    "enrichment_gap_p": 0.000999,
+    "local_recall_loss": 0.90508
+  },
+  "reproducibility": {
+    "artifact": "pbmc_positive_control_case_study",
+    "seed_manifest": "reproducibility/seed_manifest.json",
+    "base_seed": 20261801,
+    "derived_seeds": {
+      "pbmc3k_label_permutations": 20261902
+    },
+    "random_variables": {
+      "pbmc3k_label_permutations": "matched permutations of tutorial marker-interpreted PBMC3k cluster labels"
+    },
+    "deterministic_variables": {
+      "dataset_loader": "scanpy.datasets.pbmc3k_processed",
+      "source_space": "first 30 stored PCA components",
+      "map_space": "stored UMAP coordinates",
+      "labels": "obs['louvain'] tutorial marker-interpreted PBMC3k cluster labels"
+    }
+  },
+  "outputs": {
+    "figure_pdf": "semantic_fidelity_paper/outputs/real_case_study_screen/pbmc_positive_control/figure_7_pbmc_positive_control_case_study.pdf",
+    "figure_svg": "semantic_fidelity_paper/outputs/real_case_study_screen/pbmc_positive_control/figure_7_pbmc_positive_control_case_study.svg",
+    "figure_png": "semantic_fidelity_paper/outputs/real_case_study_screen/pbmc_positive_control/figure_7_pbmc_positive_control_case_study.png",
+    "metrics_csv": "semantic_fidelity_paper/outputs/real_case_study_screen/pbmc_positive_control/pbmc_positive_control_metrics.csv",
+    "sensitivity_csv": "semantic_fidelity_paper/outputs/real_case_study_screen/pbmc_positive_control/pbmc_positive_control_k_sensitivity.csv",
+    "label_provenance_csv": "semantic_fidelity_paper/outputs/real_case_study_screen/pbmc_positive_control/pbmc3k_label_provenance.csv",
+    "certificate": "semantic_fidelity_paper/outputs/real_case_study_screen/pbmc_positive_control/certificates/real-pbmc3k-celltype-cluster-supported.json"
+  }
+}
